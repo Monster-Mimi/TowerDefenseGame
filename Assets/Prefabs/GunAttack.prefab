@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2041772645017285796}
   - component: {fileID: -6775131585216392867}
   - component: {fileID: -4379139055269373619}
+  - component: {fileID: 1868029582250429293}
   m_Layer: 0
   m_Name: GunAttack
   m_TagString: Untagged
@@ -170,3 +171,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDealDamage
   DamageToDeal: 20
+--- !u!114 &1868029582250429293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3785859949836128838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a875904a62a1cfa428c0f40249e4f43b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestoryProjectiles

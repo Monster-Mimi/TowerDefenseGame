@@ -15,6 +15,7 @@ public class ChargerEnemy : MonoBehaviour
     private const int enemySightRadius = 10;
     private float intervalForCheck = 0.25f;
     private float timeTillNextCheck = 0;
+    private GameObject hitBox;
     void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
@@ -52,7 +53,7 @@ public class ChargerEnemy : MonoBehaviour
     private IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle)
     {
         isAttackRunning = true;
-        GameObject hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
+        hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
         yield return new WaitForSeconds(0.2f);
         Destroy(hitBox);
         yield return new WaitForSeconds(0.8f);
@@ -70,6 +71,13 @@ public class ChargerEnemy : MonoBehaviour
                 shorestDistance = distanceFromPlayer;
                 currentTarget = obj.transform;
             }
+        }
+    }
+    void OnDestroy()
+    {
+        if(hitBox != null)
+        {
+            Destroy(hitBox);
         }
     }
 }

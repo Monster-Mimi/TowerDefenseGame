@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,7 +29,7 @@ public class BulletAttack : MonoBehaviour
             }
         }
     }
-    protected virtual IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle, Vector2 direction)
+    protected IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle, Vector2 direction)
     {
         GameObject hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
         Rigidbody2D hitBoxRb = hitBox.GetComponent<Rigidbody2D>();

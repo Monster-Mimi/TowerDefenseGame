@@ -9,6 +9,7 @@ public class SwordAttack : MonoBehaviour
     private float attackSpeed = 0.5f;
     private float attackOffset = 1.5f;
     [SerializeField] private GameObject swordAttackPrefab;
+    private GameObject hitBox;
     public void PreformSwordAttack()
     {
         Vector2 mousePos = Mouse.current.position.ReadValue();
@@ -30,8 +31,15 @@ public class SwordAttack : MonoBehaviour
     }
     protected virtual IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle)
     {
-        GameObject hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
+        hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
         yield return new WaitForSeconds(0.1f);
         Destroy(hitBox);
+    }
+    void OnDestroy()
+    {
+        if(hitBox != null)
+        {
+            Destroy(hitBox);
+        }
     }
 }
