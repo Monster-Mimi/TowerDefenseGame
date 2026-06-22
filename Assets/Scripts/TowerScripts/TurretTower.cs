@@ -10,7 +10,20 @@ public class TurretTower : MonoBehaviour
     private float timeTillNextTargetCheck = 0;
     private float timeDelayBeforeTargetCheck = 0.25f;
     private float timeTillNextAttack = 0f;
-    private float fireRate = 1f;
+    private float fireRateSlowDown = 0.2f;
+    private float baseFireRate = 1f;
+    private float fireRate
+    {
+        get
+        {
+            if(CurrentGameData.instance.energy >= CurrentGameData.instance.energyInUse)
+            {
+                return baseFireRate;
+            }
+            int excessEnergy = CurrentGameData.instance.energyInUse - CurrentGameData.instance.energy;
+            return baseFireRate + (excessEnergy * fireRateSlowDown);
+        }
+    }
     [SerializeField] GameObject projectile;
     private float projectileOffset = 1.5f;
     private float attackSpeed = 7f;
@@ -48,6 +61,16 @@ public class TurretTower : MonoBehaviour
     }
     private void FireProjectile()
     {
+        int damageValue = damage;
+        if (PreGameStartData.instance.playerAttackMode)
+        {
+            damageValue = damageValue / 2;
+        }
+        else if (PreGameStartData.instance.playerTowerMode)
+        {
+            damageValue = damageValue * 2;
+        }
+        damageValue = (int)(damageValue * damageMuiltiplayer);
         float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
         Vector2 direction = (currentTarget.transform.position - transform.position).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -57,6 +80,6 @@ public class TurretTower : MonoBehaviour
         Rigidbody2D turretAttackRb = turretAttack.GetComponent<Rigidbody2D>();
         turretAttackRb.linearVelocity = direction * attackSpeed;
         TowerDealDamage turretDamageScript = turretAttack.GetComponent<TowerDealDamage>();
-        turretDamageScript.DamageToDeal = (int)(damage * damageMuiltiplayer);
+        turretDamageScript.DamageToDeal = damageValue;
     }
 }

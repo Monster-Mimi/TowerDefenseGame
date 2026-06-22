@@ -1,4 +1,5 @@
 using System;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class CurrentGameData : MonoBehaviour
@@ -35,8 +36,8 @@ public class CurrentGameData : MonoBehaviour
         }
     }
     public static event Action<int> onMoneyChange;
-    private int m_Money;
-    public int money
+    private int m_Money = 100;
+    public int money 
     {
         get { return m_Money; }
         set
@@ -45,6 +46,34 @@ public class CurrentGameData : MonoBehaviour
             {
                 m_Money = value;
                 onMoneyChange?.Invoke(m_Money);
+            }
+        }
+    }
+    public static event Action<int> onEnergyChange;
+    private int m_Energy;
+    public int energy
+    {
+        get { return m_Energy; }
+        set
+        {
+            if(value >= 0)
+            {
+                m_Energy = value;
+                onEnergyChange?.Invoke(m_Energy);
+            }
+        }
+    }
+    public static event Action<int> onEnergyInUseChange;
+    private int m_EnergyInUse;
+    public int energyInUse
+    {
+        get { return m_EnergyInUse; }
+        set
+        {
+            if (value >= 0)
+            {
+                m_EnergyInUse = value;
+                onEnergyInUseChange?.Invoke(m_EnergyInUse);
             }
         }
     }

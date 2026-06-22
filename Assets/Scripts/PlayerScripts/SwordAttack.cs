@@ -10,6 +10,8 @@ public class SwordAttack : MonoBehaviour
     private float attackOffset = 1.5f;
     [SerializeField] private GameObject swordAttackPrefab;
     private GameObject hitBox;
+    private int damage = 25;
+    private float damageMuiltiplayer = 1;
     public void PreformSwordAttack()
     {
         Vector2 mousePos = Mouse.current.position.ReadValue();
@@ -31,7 +33,19 @@ public class SwordAttack : MonoBehaviour
     }
     protected virtual IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle)
     {
+        int damageValue = damage;
+        if (PreGameStartData.instance.playerAttackMode)
+        {
+            damageValue = damageValue * 2;
+        }
+        else if (PreGameStartData.instance.playerTowerMode)
+        {
+            damageValue = damageValue / 2;
+        }
+        damageValue = (int)(damageValue * damageMuiltiplayer);
         hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
+        PlayerDealDamage damageScript = hitBox.GetComponent<PlayerDealDamage>();
+        damageScript.DamageToDeal = damageValue;
         yield return new WaitForSeconds(0.1f);
         Destroy(hitBox);
     }

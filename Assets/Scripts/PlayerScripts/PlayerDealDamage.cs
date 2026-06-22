@@ -1,11 +1,16 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.VisualScripting.Antlr3.Runtime.Collections;
 using UnityEngine;
 
 public class PlayerDealDamage : MonoBehaviour
 {
-    [SerializeField] private int DamageToDeal;
-    private List<Collider2D> alreadyHitTargets = new List<Collider2D>();
+    public int DamageToDeal;
+    private HashSet<Collider2D> alreadyHitTargets = new HashSet<Collider2D>();
+    void Awake()
+    {
+        alreadyHitTargets.Clear();
+    }
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Enemy"))
@@ -28,6 +33,10 @@ public class PlayerDealDamage : MonoBehaviour
         }
         alreadyHitTargets.Add(target);
         EnemyValues enemyValues = target.GetComponent<EnemyValues>();
+        if (enemyValues.finalHitPoints <= 0)
+        {
+            return;
+        }
         int hpBeforeAttack = enemyValues.finalHitPoints;
         enemyValues.finalHitPoints -= DamageToDeal * CurrentGameData.instance.playerDamageMultiplier;
         if (enemyValues.finalHitPoints >= 0)

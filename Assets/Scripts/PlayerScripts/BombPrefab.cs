@@ -1,11 +1,14 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class BombPrefab : MonoBehaviour
 {
     [SerializeField] private GameObject exploadEffect;
     private Rigidbody2D bombRb;
+    private int damage = 10;
+    private float damageMuiltiplayer = 1;
     void Awake()
     {
         bombRb = GetComponent<Rigidbody2D>();
@@ -14,7 +17,19 @@ public class BombPrefab : MonoBehaviour
     private IEnumerator BlowUpBomb()
     {
         bombRb.simulated = false;
+        int damageValue = damage;
+        if (PreGameStartData.instance.playerAttackMode)
+        {
+            damageValue = damageValue * 2;
+        }
+        else if (PreGameStartData.instance.playerTowerMode)
+        {
+            damageValue = damageValue / 2;
+        }
+        damageValue = (int)(damageValue * damageMuiltiplayer);
         GameObject effect = Instantiate(exploadEffect,transform.position,exploadEffect.transform.rotation);
+        PlayerDealDamage damageScript = exploadEffect.GetComponent<PlayerDealDamage>();
+        damageScript.DamageToDeal = damageValue;
         yield return new WaitForSeconds(0.3f);
         Destroy(effect);
         Destroy(gameObject);
@@ -23,7 +38,19 @@ public class BombPrefab : MonoBehaviour
     {
         yield return new WaitForSeconds(2f);
         bombRb.simulated = false;
+        int damageValue = damage;
+        if (PreGameStartData.instance.playerAttackMode)
+        {
+            damageValue = damageValue * 2;
+        }
+        else if (PreGameStartData.instance.playerTowerMode)
+        {
+            damageValue = damageValue / 2;
+        }
+        damageValue = (int)(damageValue * damageMuiltiplayer);
         GameObject effect = Instantiate(exploadEffect, transform.position, exploadEffect.transform.rotation);
+        PlayerDealDamage damageScript = effect.GetComponent<PlayerDealDamage>();
+        damageScript.DamageToDeal = damageValue;
         yield return new WaitForSeconds(0.3f);
         Destroy(effect);
         Destroy(gameObject);

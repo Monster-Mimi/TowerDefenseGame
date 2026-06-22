@@ -169,4 +169,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26764ed7f9246154e83a4c8a026e7d14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDealDamage
-  DamageToDeal: 5
+  DamageToDeal: 0

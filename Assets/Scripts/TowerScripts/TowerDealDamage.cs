@@ -4,7 +4,11 @@ using UnityEngine;
 public class TowerDealDamage : MonoBehaviour
 {
     public int DamageToDeal;
-    private List<Collider2D> alreadyHitTargets = new List<Collider2D>();
+    private HashSet<Collider2D> alreadyHitTargets = new HashSet<Collider2D>();
+    void Awake()
+    {
+        alreadyHitTargets.Clear();
+    }
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Enemy"))
@@ -27,6 +31,10 @@ public class TowerDealDamage : MonoBehaviour
         }
         alreadyHitTargets.Add(target);
         EnemyValues enemyValues = target.GetComponent<EnemyValues>();
+        if (enemyValues.finalHitPoints <= 0)
+        {
+            return;
+        }
         int hpBeforeAttack = enemyValues.finalHitPoints;
         enemyValues.finalHitPoints -= DamageToDeal;
         if(enemyValues.finalHitPoints >= 0)

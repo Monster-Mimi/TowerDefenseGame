@@ -9,6 +9,8 @@ public class BombAttack : MonoBehaviour
     private float attackOffset = 1.5f;
     private int bulletSpeed = 7;
     [SerializeField] private GameObject bombAttackPrefab;
+    private int damage = 5;
+    private float damageMuiltiplayer = 1;
     public void PreformBombAttack()
     {
         Vector2 mousePos = Mouse.current.position.ReadValue();
@@ -30,7 +32,19 @@ public class BombAttack : MonoBehaviour
     }
     protected virtual IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle, Vector2 direction)
     {
+        int damageValue = damage;
+        if (PreGameStartData.instance.playerAttackMode)
+        {
+            damageValue = damageValue * 2;
+        }
+        else if (PreGameStartData.instance.playerTowerMode)
+        {
+            damageValue = damageValue / 2;
+        }
+        damageValue = (int)(damageValue * damageMuiltiplayer);
         GameObject hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
+        PlayerDealDamage damageScript = hitBox.GetComponent<PlayerDealDamage>();
+        damageScript.DamageToDeal = damageValue;
         Rigidbody2D hitBoxRb = hitBox.GetComponent<Rigidbody2D>();
         hitBoxRb.linearVelocity = direction * bulletSpeed;
         yield return new WaitForSeconds(5f);

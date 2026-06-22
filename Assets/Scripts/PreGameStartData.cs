@@ -1,10 +1,10 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class PreGameStartData : MonoBehaviour
 {
     public static PreGameStartData instance;
-    [SerializeField] private List<string> allowedWeapons;
+    [SerializeField] private System.Collections.Generic.List<string> allowedWeapons;
     private string m_currentWeapon = "Sword";
     public string currentWeapon
     {
@@ -21,6 +21,21 @@ public class PreGameStartData : MonoBehaviour
             }
         }
     }
+    [SerializeField] private List<GameObject> allowedTowers;
+    private System.Collections.Generic.List<GameObject> m_currentSelectedTowers = new System.Collections.Generic.List<GameObject>();
+    public System.Collections.Generic.List<GameObject> currentSelectedTowers
+    {
+        get { return m_currentSelectedTowers; }
+        set
+        {
+            if(value != null)
+            {
+                m_currentSelectedTowers = value;
+            }
+        }
+    }
+    public bool playerAttackMode;
+    public bool playerTowerMode;
     void Awake()
     {
         if(instance == null)
