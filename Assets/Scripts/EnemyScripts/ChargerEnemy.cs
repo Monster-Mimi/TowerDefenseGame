@@ -72,6 +72,14 @@ public class ChargerEnemy : MonoBehaviour
                 currentTarget = obj.transform;
             }
         }
+        if(currentTarget == null)
+        {
+            GameObject[] player = GameObject.FindGameObjectsWithTag("Player");
+            if (player.Length > 0)
+            {
+                currentTarget = player[0].transform;
+            }
+        }
     }
     void OnDestroy()
     {
