@@ -2,33 +2,10 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class TurretTower : MonoBehaviour
+public class TurretTower : BaseTower
 {
-    private Transform currentTarget;
-    private float sightRadius = 5f;
-    [SerializeField] private LayerMask targetLayer;
-    private float timeTillNextTargetCheck = 0;
-    private float timeDelayBeforeTargetCheck = 0.25f;
-    private float timeTillNextAttack = 0f;
-    private float fireRateSlowDown = 0.2f;
-    private float baseFireRate = 1f;
-    private float fireRate
-    {
-        get
-        {
-            if(CurrentGameData.instance.energy >= CurrentGameData.instance.energyInUse)
-            {
-                return baseFireRate;
-            }
-            int excessEnergy = CurrentGameData.instance.energyInUse - CurrentGameData.instance.energy;
-            return baseFireRate + (excessEnergy * fireRateSlowDown);
-        }
-    }
-    [SerializeField] GameObject projectile;
-    private float projectileOffset = 1.5f;
-    private float attackSpeed = 7f;
-    private int damage = 10;
-    private float damageMuiltiplayer = 1;
+    [SerializeField] private GameObject projectile;
+    [SerializeField] private int attackSpeed;
     void FixedUpdate()
     {
         if(timeTillNextTargetCheck < Time.time)
@@ -42,20 +19,6 @@ public class TurretTower : MonoBehaviour
             {
                 timeTillNextAttack = Time.time + fireRate;
                 FireProjectile();
-            }
-        }
-    }
-    private void FindTarget()
-    {
-        float shorestDistance = Mathf.Infinity;
-        Collider2D[] objectsInView = Physics2D.OverlapCircleAll(transform.position, sightRadius, targetLayer);
-        foreach (Collider2D obj in objectsInView)
-        {
-            float distanceFromPlayer = Vector2.Distance(transform.position, obj.transform.position);
-            if (distanceFromPlayer < shorestDistance)
-            {
-                shorestDistance = distanceFromPlayer;
-                currentTarget = obj.transform;
             }
         }
     }
