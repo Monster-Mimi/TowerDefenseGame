@@ -7,6 +7,7 @@ public class TowerValues : MonoBehaviour
     public int placementCost;
     public int placementCooldown;
     public int energyUse;
+    public string typeOfTower;
     void Start()
     {
         finalHitPoints = hitPoints;

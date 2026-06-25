@@ -118,10 +118,10 @@ MonoBehaviour:
   fireRateSlowDown: 0.2
   baseFireRate: 1
   projectileOffset: 1
-  attackSpeed: 7
   damage: 10
   damageMuiltiplayer: 1
   projectile: {fileID: 9044442888617226194, guid: 19c47c11996e7da49a20ed0055ed64af, type: 3}
+  attackSpeed: 7
 --- !u!61 &2548597525441267202
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -212,3 +212,4 @@ MonoBehaviour:
   placementCost: 50
   placementCooldown: 5
   energyUse: 2
+  typeOfTower: Attack
