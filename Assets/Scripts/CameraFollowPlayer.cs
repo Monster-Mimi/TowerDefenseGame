@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class CameraFollowPlayer : MonoBehaviour
 {
     [SerializeField] private Transform playerTramsform;

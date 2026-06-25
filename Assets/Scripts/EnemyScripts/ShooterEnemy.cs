@@ -5,16 +5,16 @@ public class ShooterEnemy : MonoBehaviour
 {
     private Transform currentTarget;
     [SerializeField] private LayerMask targetLayer;
-    private float enemySightRadius = 15;
+    public float enemySightRadius = 15;
     private float timeTillNextTargetCheck;
-    private float timeBetweenTargetChecks;
+    public float timeBetweenTargetChecks = 0.2f;
     private Rigidbody2D enemyRb;
-    private float stoppingDistance = 5;
-    private float speed = 2;
+    public float stoppingDistance = 5;
+    public float speed = 2;
     [SerializeField] GameObject shooterProjectile;
-    private float enemyAttackOffset = 1f;
-    private float bulletSpeed = 7;
-    private float attackCooldown = 1f;
+    public float enemyAttackOffset = 1f;
+    public float bulletSpeed = 7;
+    public float attackCooldown = 1f;
     private bool isAttackRunning;
     void Start()
     {

@@ -1,19 +1,19 @@
 using System.Collections;
 using UnityEngine;
 
-public class ChargerEnemy : MonoBehaviour
+public class ChargerTankEnemy : MonoBehaviour
 {
     private Rigidbody2D enemyRb;
     private Vector2 direction;
-    private float enemySpeed = 2.5f;
+    public float enemySpeed = 2.5f;
     private Transform currentTarget;
-    private float stopDistance = 2f;
-    private float enemyAttackOffset = 1.25f;
+    public float stopDistance = 2f;
+    public float enemyAttackOffset = 1.25f;
     [SerializeField] private GameObject enemyAttackPrefab;
     private bool isAttackRunning = false;
     [SerializeField] private LayerMask targetLayer;
-    private const int enemySightRadius = 10;
-    private float intervalForCheck = 0.25f;
+    public int enemySightRadius = 10;
+    public float intervalForCheck = 0.25f;
     private float timeTillNextCheck = 0;
     private GameObject hitBox;
     void Start()
