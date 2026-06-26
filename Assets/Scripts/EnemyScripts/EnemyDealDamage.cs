@@ -26,9 +26,9 @@ public class EnemyDealDamage : MonoBehaviour
             return;
         }
         alreadyHitTargets.Add(target);
-        TowerValues enemyValues = target.GetComponent<TowerValues>();
-        enemyValues.finalHitPoints -= DamageToDeal * CurrentGameData.instance.enemyDamageMultiplier;
-        if (enemyValues.finalHitPoints <= 0)
+        TowerValues towerValues = target.GetComponent<TowerValues>();
+        towerValues.finalHitPoints -= DamageToDeal * CurrentGameData.instance.enemyDamageMultiplier;
+        if (towerValues.finalHitPoints <= 0)
         {
             Destroy(target.gameObject);
         }

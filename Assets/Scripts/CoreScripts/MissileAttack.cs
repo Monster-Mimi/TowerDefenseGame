@@ -1,0 +1,72 @@
+using System.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class MissileAttack : MonoBehaviour
+{
+    public Transform target;
+    [SerializeField] private GameObject exploadEffect;
+    private Rigidbody2D missileRb;
+    private float speed = 5;
+    private int damage = 20;
+    private float damageMuiltiplayer = 1;
+    private GameObject effect;
+    private bool isAttackRunning;
+    private float rotateSpeed = 3f;
+    void Start()
+    {
+        missileRb = GetComponent<Rigidbody2D>();
+    }
+    void FixedUpdate()
+    {
+        if(target != null)
+        {
+            Vector2 direction = (target.transform.position - transform.position).normalized * speed;
+            missileRb.linearVelocity = direction;
+            float rotateAmount = Vector3.Cross(direction, transform.up).z;
+            missileRb.angularVelocity = rotateAmount * rotateSpeed;
+        }
+        else
+        {
+            if(isAttackRunning == false)
+            {
+                StartCoroutine(SpawnAttack());
+            }
+        }
+    }
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Enemy") && isAttackRunning == false)
+        {
+            StartCoroutine(SpawnAttack());
+        }
+    }
+    private IEnumerator SpawnAttack()
+    {
+        isAttackRunning = true;
+        missileRb.linearVelocity = Vector2.zero;
+        int damageValue = damage;
+        if (PreGameStartData.instance.playerAttackMode)
+        {
+            damageValue = damageValue / 2;
+        }
+        else if (PreGameStartData.instance.playerTowerMode)
+        {
+            damageValue = damageValue * 2;
+        }
+        damageValue = (int)(damageValue * damageMuiltiplayer);
+         effect = Instantiate(exploadEffect, transform.position, exploadEffect.transform.rotation);
+        TowerDealDamage effectDamage = effect.gameObject.GetComponent<TowerDealDamage>();
+        effectDamage.DamageToDeal = damageValue;
+        yield return new WaitForSeconds(0.3f);
+        Destroy(effect);
+        Destroy(gameObject);
+    }
+    void OnDestroy()
+    {
+        if(effect != null)
+        {
+            Destroy(effect);
+        }
+    }
+}

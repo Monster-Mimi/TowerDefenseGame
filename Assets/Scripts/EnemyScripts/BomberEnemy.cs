@@ -63,6 +63,7 @@ public class BomberEnemy : MonoBehaviour
     private void FindTarget()
     {
         float shorestDistance = Mathf.Infinity;
+        bool foundDefense = false;
         Collider2D[] objectsInView = Physics2D.OverlapCircleAll(transform.position, enemySightRadius, targetLayer);
         foreach (Collider2D obj in objectsInView)
         {
@@ -72,8 +73,12 @@ public class BomberEnemy : MonoBehaviour
             {
                 if (objValues.typeOfTower == "Defense")
                 {
-                    currentTarget = obj.transform;
-                    shorestDistance = distanceFromPlayer;
+                    if(distanceFromPlayer < shorestDistance || foundDefense == false)
+                    {
+                        currentTarget = obj.transform;
+                        shorestDistance = distanceFromPlayer;
+                        foundDefense = true;
+                    }
                 }
             }
             if(currentTarget != null)
