@@ -33,7 +33,8 @@ public class TurretTower : BaseTower
         {
             damageValue = damageValue * 2;
         }
-        damageValue = (int)(damageValue * damageMuiltiplayer);
+        TowerValues towerValuesScript = GetComponent<TowerValues>();
+        damageValue = (int)(damageValue * towerValuesScript.damageMuiltiplayerFromCore);
         float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
         Vector2 direction = (currentTarget.transform.position - transform.position).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;

@@ -24,7 +24,6 @@ public class BaseTower : MonoBehaviour
     }
     public float projectileOffset;
     public int damage;
-    public float damageMuiltiplayer;
     public void FindTarget()
     {
         float shorestDistance = Mathf.Infinity;

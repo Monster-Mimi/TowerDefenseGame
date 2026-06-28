@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 49356501}
   - component: {fileID: 49356505}
   - component: {fileID: 49356506}
+  - component: {fileID: 49356507}
   m_Layer: 3
   m_Name: Core
   m_TagString: Core
@@ -301,10 +302,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
   hitPoints: 100
   finalHitPoints: 0
+  maxHp: 0
   placementCost: 0
   placementCooldown: 0
   energyUse: 0
   typeOfTower: 
+  damageMuiltiplayerFromCore: 0
 --- !u!114 &49356506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,7 +315,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 49356500}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 154338db5a4bacf4c857fca8400c86b1, type: 3}
   m_Name: 
@@ -325,6 +328,27 @@ MonoBehaviour:
   projectileOffset: 2
   attackCooldown: 2
   timeBetweenTargetChecks: 0.2
+--- !u!114 &49356507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49356500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc137586063ec4644930a5d245f6a866, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SupportCore
+  towerLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  buffRadius: 20
+  buffAmount: 0.2
+  buffLevel: 1
+  healingMissile: {fileID: 3938443663718786245, guid: 97d2affca5bcd6e45816c381e0a68cd2, type: 3}
+  projectileOffset: 2
+  fireRate: 3
 --- !u!1001 &511102669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1309,11 +1333,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 644923798842602466, guid: 460264e2a82d24f4b9aed594555df7ba, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.99
+      value: 7.86
       objectReference: {fileID: 0}
     - target: {fileID: 644923798842602466, guid: 460264e2a82d24f4b9aed594555df7ba, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.92
+      value: -1.91
       objectReference: {fileID: 0}
     - target: {fileID: 644923798842602466, guid: 460264e2a82d24f4b9aed594555df7ba, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1488,11 +1512,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 320052832980005355, guid: a828f593c862bbf4a80b69e2161f40d5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.99
+      value: 6.08
       objectReference: {fileID: 0}
     - target: {fileID: 320052832980005355, guid: a828f593c862bbf4a80b69e2161f40d5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: -1.87
       objectReference: {fileID: 0}
     - target: {fileID: 320052832980005355, guid: a828f593c862bbf4a80b69e2161f40d5, type: 3}
       propertyPath: m_LocalPosition.z
