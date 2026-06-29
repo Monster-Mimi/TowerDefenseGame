@@ -31,7 +31,6 @@ public class RailgunTower : BaseTower
             damageValue = damageValue * 2;
         }
         TowerValues towerValuesScript = GetComponent<TowerValues>();
-        Debug.Log(towerValuesScript.damageMuiltiplayerFromCore);
         damageValue = (int)(damageValue * towerValuesScript.damageMuiltiplayerFromCore);
         float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
         Vector2 direction = (currentTarget.transform.position - transform.position).normalized;

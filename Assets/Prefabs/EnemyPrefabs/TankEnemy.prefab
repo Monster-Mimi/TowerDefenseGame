@@ -110,10 +110,10 @@ MonoBehaviour:
   enemySpeed: 1.25
   stopDistance: 2
   enemyAttackOffset: 1.6
-  enemyAttackPrefab: {fileID: 0}
+  enemyAttackPrefab: {fileID: 2674806523037955139, guid: 76fe6aff1c2b4c049bd8e349fa83bedd, type: 3}
   targetLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   enemySightRadius: 10
   intervalForCheck: 0.25
 --- !u!114 &6989391768927273871

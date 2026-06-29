@@ -7,14 +7,14 @@ public class EnemyDealDamage : MonoBehaviour
     private List<Collider2D> alreadyHitTargets = new List<Collider2D>();
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Core") || other.gameObject.CompareTag("Tower"))
+        if (other.gameObject.CompareTag("Core") || other.gameObject.CompareTag("Tower") || other.gameObject.CompareTag("Summon"))
         {
             CheckIfCanHitTarget(other);
         }
     }
     void OnTriggerStay2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Core") || other.gameObject.CompareTag("Tower"))
+        if (other.gameObject.CompareTag("Core") || other.gameObject.CompareTag("Tower") || other.gameObject.CompareTag("Summon"))
         {
             CheckIfCanHitTarget(other);
         }

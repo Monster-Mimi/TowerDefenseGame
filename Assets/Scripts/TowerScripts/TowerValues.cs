@@ -16,7 +16,7 @@ public class TowerValues : MonoBehaviour
         maxHp = finalHitPoints;
         CurrentGameData.instance.energyInUse += energyUse;
         GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if(player != null && gameObject.CompareTag("Tower"))
+        if(player != null && (gameObject.CompareTag("Tower") || gameObject.CompareTag("Summon")))
         {
             Collider2D towerCollider = GetComponent<Collider2D>();
             Collider2D playerCollider = player.GetComponent<Collider2D>();

@@ -9,6 +9,7 @@ TagManager:
   - Core
   - EnemyAttack
   - Tower
+  - Summon
   layers:
   - Default
   - TransparentFX
