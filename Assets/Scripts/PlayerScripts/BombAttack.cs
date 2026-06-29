@@ -33,11 +33,11 @@ public class BombAttack : MonoBehaviour
     protected virtual IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle, Vector2 direction)
     {
         int damageValue = damage;
-        if (PreGameStartData.instance.playerAttackMode)
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
         {
             damageValue = damageValue * 2;
         }
-        else if (PreGameStartData.instance.playerTowerMode)
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
         {
             damageValue = damageValue / 2;
         }

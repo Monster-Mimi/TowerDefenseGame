@@ -46,11 +46,11 @@ public class MissileAttack : MonoBehaviour
         isAttackRunning = true;
         missileRb.linearVelocity = Vector2.zero;
         int damageValue = damage;
-        if (PreGameStartData.instance.playerAttackMode)
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
         {
             damageValue = damageValue / 2;
         }
-        else if (PreGameStartData.instance.playerTowerMode)
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
         {
             damageValue = damageValue * 2;
         }

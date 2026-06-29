@@ -25,11 +25,11 @@ public class TurretTower : BaseTower
     private void FireProjectile()
     {
         int damageValue = damage;
-        if (PreGameStartData.instance.playerAttackMode)
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
         {
             damageValue = damageValue / 2;
         }
-        else if (PreGameStartData.instance.playerTowerMode)
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
         {
             damageValue = damageValue * 2;
         }

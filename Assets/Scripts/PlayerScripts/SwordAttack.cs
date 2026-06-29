@@ -34,11 +34,12 @@ public class SwordAttack : MonoBehaviour
     protected virtual IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle)
     {
         int damageValue = damage;
-        if (PreGameStartData.instance.playerAttackMode)
+        Debug.Log(PreGameStartData.instance.styleMode);
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
         {
             damageValue = damageValue * 2;
         }
-        else if (PreGameStartData.instance.playerTowerMode)
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
         {
             damageValue = damageValue / 2;
         }

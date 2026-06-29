@@ -34,8 +34,20 @@ public class PreGameStartData : MonoBehaviour
             }
         }
     }
-    public bool playerAttackMode;
-    public bool playerTowerMode;
+    public enum StyleMode
+    {
+        PlayerMode,
+        TowerMode,
+        BalencedMode
+    }
+    public StyleMode styleMode = StyleMode.PlayerMode;
+    public enum CoreType
+    {
+        Attack,
+        Support,
+        Summon
+    }
+    public CoreType coreType = CoreType.Attack;
     void Awake()
     {
         if(instance == null)

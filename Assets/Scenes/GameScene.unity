@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 49356506}
   - component: {fileID: 49356507}
   - component: {fileID: 49356508}
+  - component: {fileID: 49356509}
   m_Layer: 3
   m_Name: Core
   m_TagString: Core
@@ -357,12 +358,24 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 49356500}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3232b557cef84140a5309f2194eaaa6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SummonCore
   meleeSummon: {fileID: 6344463695969632950, guid: b572308fb414f9940a2499d9ffc81f72, type: 3}
+--- !u!114 &49356509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49356500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66d1c6779c1a099449db660634025395, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChooseCoreType
 --- !u!1001 &511102669
 PrefabInstance:
   m_ObjectHideFlags: 0

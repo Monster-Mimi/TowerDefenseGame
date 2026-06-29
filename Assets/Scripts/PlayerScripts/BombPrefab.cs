@@ -18,11 +18,11 @@ public class BombPrefab : MonoBehaviour
     {
         bombRb.simulated = false;
         int damageValue = damage;
-        if (PreGameStartData.instance.playerAttackMode)
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
         {
             damageValue = damageValue * 2;
         }
-        else if (PreGameStartData.instance.playerTowerMode)
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
         {
             damageValue = damageValue / 2;
         }
@@ -39,11 +39,11 @@ public class BombPrefab : MonoBehaviour
         yield return new WaitForSeconds(2f);
         bombRb.simulated = false;
         int damageValue = damage;
-        if (PreGameStartData.instance.playerAttackMode)
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
         {
             damageValue = damageValue * 2;
         }
-        else if (PreGameStartData.instance.playerTowerMode)
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
         {
             damageValue = damageValue / 2;
         }

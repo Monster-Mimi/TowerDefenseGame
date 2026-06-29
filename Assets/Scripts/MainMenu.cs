@@ -29,22 +29,12 @@ public class MainMenu : MonoBehaviour
         }
         PreGameStartData.instance.currentSelectedTowers = currentTowerList;
     }
-    public void ChooseStyle(string style)
+    public void ChooseStyle(int styleModeIndex)
     {
-        switch (style)
-        {
-            case "Player":
-                PreGameStartData.instance.playerAttackMode = true;
-                PreGameStartData.instance.playerTowerMode = false;
-                break;
-            case "Tower":
-                PreGameStartData.instance.playerAttackMode = false;
-                PreGameStartData.instance.playerTowerMode = true;
-                break;
-            case "Balanced":
-                PreGameStartData.instance.playerAttackMode = false;
-                PreGameStartData.instance.playerTowerMode = false;
-                break;
-        }
+        PreGameStartData.instance.styleMode = (PreGameStartData.StyleMode)styleModeIndex;
+    }
+    public void ChooseCoreType(int coreTypeIndex)
+    {
+       PreGameStartData.instance.coreType = (PreGameStartData.CoreType)coreTypeIndex;
     }
 }
