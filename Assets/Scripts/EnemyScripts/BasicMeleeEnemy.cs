@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class ChargerTankEnemy : MonoBehaviour
+public class BasicMeleeEnemy : MonoBehaviour
 {
     private Rigidbody2D enemyRb;
     private Vector2 direction;
@@ -16,6 +16,7 @@ public class ChargerTankEnemy : MonoBehaviour
     public float intervalForCheck = 0.25f;
     private float timeTillNextCheck = 0;
     private GameObject hitBox;
+    public float delayBeforeNextAttack = 0.8f;
     void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
@@ -40,11 +41,11 @@ public class ChargerTankEnemy : MonoBehaviour
             {
                 direction = (currentTarget.transform.position - transform.position).normalized;
                 enemyRb.linearVelocity = Vector2.zero;
-                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-                Quaternion spawnAngle = Quaternion.Euler(0, 0, angle);
-                Vector3 spawnPos = transform.position + (Vector3)(direction * enemyAttackOffset);
                 if (isAttackRunning == false)
                 {
+                    float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                    Quaternion spawnAngle = Quaternion.Euler(0, 0, angle);
+                    Vector3 spawnPos = transform.position + (Vector3)(direction * enemyAttackOffset);
                     StartCoroutine(SpawnAttack(enemyAttackPrefab, spawnPos, spawnAngle));
                 }
             }
@@ -56,7 +57,7 @@ public class ChargerTankEnemy : MonoBehaviour
         hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
         yield return new WaitForSeconds(0.2f);
         Destroy(hitBox);
-        yield return new WaitForSeconds(0.8f);
+        yield return new WaitForSeconds(delayBeforeNextAttack);
         isAttackRunning = false;
     }
     private void FindTarget()

@@ -30,20 +30,21 @@ public class MissileAttack : MonoBehaviour
         {
             if(isAttackRunning == false)
             {
+                isAttackRunning = true;
                 StartCoroutine(SpawnAttack());
             }
         }
     }
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerStay2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Enemy") && isAttackRunning == false)
         {
+            isAttackRunning = true;
             StartCoroutine(SpawnAttack());
         }
     }
     private IEnumerator SpawnAttack()
     {
-        isAttackRunning = true;
         missileRb.linearVelocity = Vector2.zero;
         int damageValue = damage;
         if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)

@@ -63,7 +63,7 @@ public class BomberEnemy : MonoBehaviour
     private void FindTarget()
     {
         float shorestDistance = Mathf.Infinity;
-        bool foundDefense = false;
+        bool foundEnergy = false;
         Collider2D[] objectsInView = Physics2D.OverlapCircleAll(transform.position, enemySightRadius, targetLayer);
         foreach (Collider2D obj in objectsInView)
         {
@@ -73,38 +73,26 @@ public class BomberEnemy : MonoBehaviour
             {
                 if (objValues.typeOfTower == "Defense")
                 {
-                    if(distanceFromPlayer < shorestDistance || foundDefense == false)
+                    if (distanceFromPlayer < shorestDistance || foundEnergy == false)
                     {
                         currentTarget = obj.transform;
                         shorestDistance = distanceFromPlayer;
-                        foundDefense = true;
-                    }
-                }
-            }
-            if(currentTarget != null)
-            {
-                currentTargetValues = currentTarget.gameObject.GetComponent<TowerValues>();
-            }
-            if (distanceFromPlayer < shorestDistance)
-            {
-                if(currentTargetValues != null)
-                {
-                    if (currentTargetValues.typeOfTower != "Defense")
-                    {
-                        shorestDistance = distanceFromPlayer;
-                        currentTarget = obj.transform;
+                        foundEnergy = true;
                     }
                 }
                 else
                 {
-                    shorestDistance = distanceFromPlayer;
-                    currentTarget = obj.transform;
+                    if (distanceFromPlayer < shorestDistance && foundEnergy == false)
+                    {
+                        shorestDistance = distanceFromPlayer;
+                        currentTarget = obj.transform;
+                    }
                 }
             }
         }
         if (currentTarget == null)
         {
-            GameObject[] player = GameObject.FindGameObjectsWithTag("Player");
+            GameObject[] player = GameObject.FindGameObjectsWithTag("Defense");
             if (player.Length > 0)
             {
                 currentTarget = player[0].transform;

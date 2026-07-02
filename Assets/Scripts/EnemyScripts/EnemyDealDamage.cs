@@ -33,4 +33,8 @@ public class EnemyDealDamage : MonoBehaviour
             Destroy(target.gameObject);
         }
     }
+    void OnDisable()
+    {
+        alreadyHitTargets.Clear();
+    }
 }

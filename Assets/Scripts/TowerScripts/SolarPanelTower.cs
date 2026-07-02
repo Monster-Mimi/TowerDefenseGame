@@ -1,15 +1,36 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SolarPanelTower : MonoBehaviour
 {
     private int energyGain = 2;
+    private bool isEnergyZapped;
     void Start()
     {
         CurrentGameData.instance.energy += energyGain;
     }
     void OnDestroy()
     {
-        CurrentGameData.instance.energy -= energyGain;
+        if(isEnergyZapped == false)
+        {
+            CurrentGameData.instance.energy -= energyGain;
+        }
+    }
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.name.Contains("CorruptorVisualAttack"))
+        {
+            isEnergyZapped = true;
+            CurrentGameData.instance.energy -= energyGain;
+        }
+    }
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.gameObject.name.Contains("CorruptorVisualAttack"))
+        {
+            isEnergyZapped = false;
+            CurrentGameData.instance.energy += energyGain;
+        }
     }
 }

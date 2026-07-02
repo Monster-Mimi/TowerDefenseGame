@@ -50,6 +50,10 @@ public class MeleeSummon : MonoBehaviour
                 }
             }
         }
+        else
+        {
+            summonRb.linearVelocity = Vector2.zero;
+        }
     }
     private IEnumerator SpawnAttack(GameObject attack, Vector2 spawnPos, Quaternion spawnAngle)
     {
