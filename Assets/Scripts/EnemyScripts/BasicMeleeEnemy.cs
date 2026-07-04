@@ -3,25 +3,25 @@ using UnityEngine;
 
 public class BasicMeleeEnemy : MonoBehaviour
 {
-    private Rigidbody2D enemyRb;
-    private Vector2 direction;
+    protected Rigidbody2D enemyRb;
+    protected Vector2 direction;
     public float enemySpeed = 2.5f;
-    private Transform currentTarget;
+    protected Transform currentTarget;
     public float stopDistance = 2f;
     public float enemyAttackOffset = 1.25f;
-    [SerializeField] private GameObject enemyAttackPrefab;
-    private bool isAttackRunning = false;
+    [SerializeField] protected GameObject enemyAttackPrefab;
+    protected bool isAttackRunning = false;
     [SerializeField] private LayerMask targetLayer;
     public int enemySightRadius = 10;
     public float intervalForCheck = 0.25f;
-    private float timeTillNextCheck = 0;
-    private GameObject hitBox;
+    protected float timeTillNextCheck = 0;
+    protected GameObject hitBox;
     public float delayBeforeNextAttack = 0.8f;
     void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
     }
-    void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
         if(timeTillNextCheck < Time.time)
         {
@@ -51,7 +51,7 @@ public class BasicMeleeEnemy : MonoBehaviour
             }
         }
     }
-    private IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle)
+    protected virtual IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle)
     {
         isAttackRunning = true;
         hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
@@ -60,7 +60,7 @@ public class BasicMeleeEnemy : MonoBehaviour
         yield return new WaitForSeconds(delayBeforeNextAttack);
         isAttackRunning = false;
     }
-    private void FindTarget()
+    protected virtual void FindTarget()
     {
         float shorestDistance = Mathf.Infinity;
         Collider2D[] objectsInView = Physics2D.OverlapCircleAll(transform.position, enemySightRadius, targetLayer);
