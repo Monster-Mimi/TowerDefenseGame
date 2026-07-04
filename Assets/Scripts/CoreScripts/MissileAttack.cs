@@ -12,7 +12,7 @@ public class MissileAttack : MonoBehaviour
     private float damageMuiltiplayer = 1;
     private GameObject effect;
     private bool isAttackRunning;
-    private float rotateSpeed = 3f;
+    private float rotateSpeed = 40f;
     void Start()
     {
         missileRb = GetComponent<Rigidbody2D>();
@@ -23,7 +23,7 @@ public class MissileAttack : MonoBehaviour
         {
             Vector2 direction = (target.transform.position - transform.position).normalized * speed;
             missileRb.linearVelocity = direction;
-            float rotateAmount = Vector3.Cross(direction, transform.up).z;
+            float rotateAmount = Vector3.Cross(direction, -transform.right).z;
             missileRb.angularVelocity = rotateAmount * rotateSpeed;
         }
         else
