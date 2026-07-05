@@ -111,8 +111,8 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 8
-  beamVisual: {fileID: 8443797907673113568, guid: f092980a7bbd490488362e19535dfa91, type: 3}
-  beamHitBox: {fileID: 7589929197227798903, guid: 10b95392b76e7a64e9c59ce1ffbd878f, type: 3}
+  beamVisualPrefab: {fileID: 4645147030636161268, guid: f0e2ea0c88d5c3e499de0e9ba94c52b4, type: 3}
+  beamHitBoxPrefab: {fileID: 5292991894335612105, guid: 6b82f4dacb09a554a879db3c484fa5b9, type: 3}
   stopDistance: 20
   speed: 2.5
   isAttacking: 0

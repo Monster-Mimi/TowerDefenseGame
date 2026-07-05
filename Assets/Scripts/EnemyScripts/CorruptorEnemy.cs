@@ -8,10 +8,12 @@ public class CorruptorEnemy : MonoBehaviour
     public float enemySightRadius;
     public LayerMask targetLayer;
     TowerValues currentTargetValues;
-    public GameObject beamVisual;
-    public GameObject beamHitBox;
+    public GameObject beamVisualPrefab;
+    public GameObject beamHitBoxPrefab;
     private GameObject c_beamVisual;
     private GameObject c_beamHitBox;
+    private LineRenderer beamVisualRenderer;
+    private LineRenderer beamHitBoxRenderer;
     public float stopDistance;
     private Rigidbody2D enemyRb;
     public float speed;
@@ -20,9 +22,18 @@ public class CorruptorEnemy : MonoBehaviour
     public float attackInterval;
     private float timeTillNextCheck;
     public float intervalForCheck;
+    private Coroutine flashBeamHitBox;
+    private EdgeCollider2D beamCollider;
+    private EdgeCollider2D beamVisualCollider;
     void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
+        c_beamVisual = Instantiate(beamVisualPrefab);
+        beamVisualRenderer = c_beamVisual.GetComponent<LineRenderer>();
+        beamVisualCollider = beamVisualRenderer.GetComponent<EdgeCollider2D>();
+        c_beamHitBox = Instantiate(beamHitBoxPrefab);
+        beamHitBoxRenderer = c_beamHitBox.GetComponent<LineRenderer>();
+        beamCollider = beamHitBoxRenderer.GetComponent<EdgeCollider2D>();
     }
     void FixedUpdate()
     {
@@ -48,6 +59,7 @@ public class CorruptorEnemy : MonoBehaviour
                     Quaternion spawnAngle = Quaternion.Euler(0, 0, angle);
                     Vector3 spawnPos = transform.position + (Vector3)(direction * enemyAttackOffset);
                     StartCoroutine(FireBeam(spawnPos, spawnAngle));
+                    StartCoroutine(FlashBeamHitBox());
                 }
             }
         }
@@ -56,17 +68,37 @@ public class CorruptorEnemy : MonoBehaviour
     {
         isAttacking = true;
         Transform activeTarget = currentTarget;
-        c_beamVisual = Instantiate(beamVisual, spawnPos,spawnAngle);
-        c_beamHitBox = Instantiate(beamHitBox, spawnPos, spawnAngle);
+        flashBeamHitBox = StartCoroutine(FlashBeamHitBox());
         while (true)
         {
             if (currentTarget == null || currentTarget != activeTarget)
             {
-                Destroy(c_beamVisual);
-                Destroy(c_beamHitBox);
+                StopCoroutine(flashBeamHitBox);
+                beamHitBoxRenderer.positionCount = 0;
+                beamVisualRenderer.positionCount = 0;
                 isAttacking = false;
                 yield break;
             }
+            beamVisualRenderer.positionCount = 2;
+            beamHitBoxRenderer.positionCount = 2;
+            beamVisualRenderer.SetPosition(0, transform.position);
+            beamVisualRenderer.SetPosition(1, activeTarget.transform.position);
+            beamHitBoxRenderer.SetPosition(0, transform.position);
+            beamHitBoxRenderer.SetPosition(1, activeTarget.transform.position);
+            if(beamCollider != null && beamVisualCollider != null)
+            {
+                Vector2 localStart = beamCollider.transform.InverseTransformPoint(transform.position);
+                Vector2 localEnd = beamCollider.transform.InverseTransformPoint(activeTarget.transform.position);
+                beamCollider.points = new Vector2[] { localStart, localEnd };
+                beamVisualCollider.points = new Vector2[] { localStart, localEnd };
+            }
+            yield return null;
+        }
+    }
+    private IEnumerator FlashBeamHitBox()
+    {
+        while (true)
+        {
             c_beamHitBox.gameObject.SetActive(true);
             yield return new WaitForSeconds(attackInterval / 2);
             c_beamHitBox.gameObject.SetActive(false);
@@ -80,6 +112,10 @@ public class CorruptorEnemy : MonoBehaviour
         Collider2D[] objectsInView = Physics2D.OverlapCircleAll(transform.position, enemySightRadius, targetLayer);
         foreach (Collider2D obj in objectsInView)
         {
+            if (obj.gameObject.CompareTag("Player"))
+            {
+                continue;
+            }
             TowerValues objValues = obj.GetComponent<TowerValues>();
             float distanceFromPlayer = Vector2.Distance(transform.position, obj.transform.position);
             if (objValues != null)
@@ -105,10 +141,10 @@ public class CorruptorEnemy : MonoBehaviour
         }
         if (currentTarget == null)
         {
-            GameObject[] player = GameObject.FindGameObjectsWithTag("Player");
-            if (player.Length > 0)
+            GameObject[] core = GameObject.FindGameObjectsWithTag("Core");
+            if (core.Length > 0)
             {
-                currentTarget = player[0].transform;
+                currentTarget = core[0].transform;
             }
         }
     }

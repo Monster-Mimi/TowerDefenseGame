@@ -19,15 +19,17 @@ public class SolarPanelTower : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.name.Contains("CorruptorVisualAttack"))
+        Debug.Log(other.gameObject.name);
+        if (other.gameObject.name.Contains("CorruptorBeamVisual"))
         {
+            Debug.Log("running");
             isEnergyZapped = true;
             CurrentGameData.instance.energy -= energyGain;
         }
     }
     void OnTriggerExit2D(Collider2D other)
     {
-        if (other.gameObject.name.Contains("CorruptorVisualAttack"))
+        if (other.gameObject.name.Contains("CorruptorBeamVisual"))
         {
             isEnergyZapped = false;
             CurrentGameData.instance.energy += energyGain;
