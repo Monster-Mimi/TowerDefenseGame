@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class BasicMeleeEnemy : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class BasicMeleeEnemy : MonoBehaviour
     protected float timeTillNextCheck = 0;
     protected GameObject hitBox;
     public float delayBeforeNextAttack = 0.8f;
+    [SerializeField] private Light2D enemyLight;
+    public float attackWindupTime = 0.5f;
     void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
@@ -54,10 +57,16 @@ public class BasicMeleeEnemy : MonoBehaviour
     protected virtual IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle)
     {
         isAttackRunning = true;
+        
+        enemyLight.enabled = true;
+        yield return new WaitForSeconds(attackWindupTime);
+        enemyLight.enabled = false;
+        
         hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
         yield return new WaitForSeconds(0.2f);
         Destroy(hitBox);
         yield return new WaitForSeconds(delayBeforeNextAttack);
+
         isAttackRunning = false;
     }
     protected virtual void FindTarget()

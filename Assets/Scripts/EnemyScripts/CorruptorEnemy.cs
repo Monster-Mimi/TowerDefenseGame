@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class CorruptorEnemy : MonoBehaviour
 {
@@ -25,6 +26,8 @@ public class CorruptorEnemy : MonoBehaviour
     private Coroutine flashBeamHitBox;
     private EdgeCollider2D beamCollider;
     private EdgeCollider2D beamVisualCollider;
+    [SerializeField] private Light2D enemyLight;
+    private float attackWindupTime = 0.5f;
     void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
@@ -68,6 +71,9 @@ public class CorruptorEnemy : MonoBehaviour
     {
         isAttacking = true;
         Transform activeTarget = currentTarget;
+        enemyLight.enabled = true;
+        yield return new WaitForSeconds(attackWindupTime);
+        enemyLight.enabled = false;
         flashBeamHitBox = StartCoroutine(FlashBeamHitBox());
         while (true)
         {

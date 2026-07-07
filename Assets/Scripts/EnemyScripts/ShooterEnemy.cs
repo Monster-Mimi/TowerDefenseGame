@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class ShooterEnemy : MonoBehaviour
 {
@@ -16,6 +17,8 @@ public class ShooterEnemy : MonoBehaviour
     public float bulletSpeed = 7;
     public float attackCooldown = 1f;
     protected bool isAttackRunning;
+    [SerializeField] private Light2D enemyLight;
+    public float attackWindupTime = 0.5f;
     protected virtual void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
@@ -52,6 +55,9 @@ public class ShooterEnemy : MonoBehaviour
     protected IEnumerator SpawnAttack(Vector2 direction, Vector3 spawnPos, GameObject projectile, Quaternion spawnAngle)
     {
         isAttackRunning = true;
+        enemyLight.enabled = true;
+        yield return new WaitForSeconds(attackWindupTime);
+        enemyLight.enabled = false;
         GameObject proj = Instantiate(shooterProjectile, spawnPos, spawnAngle);
         Rigidbody2D projectileRb = proj.GetComponent<Rigidbody2D>();
         projectileRb.linearVelocity = direction * bulletSpeed;
