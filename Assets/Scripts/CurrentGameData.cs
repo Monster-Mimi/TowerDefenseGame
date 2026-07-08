@@ -113,6 +113,20 @@ public class CurrentGameData : MonoBehaviour
             }
         }
     }
+    public static event Action<int> onWaveChange;
+    private int m_currentWave = 1;
+    public int currentWave
+    {
+        get { return m_currentWave; }
+        set
+        {
+            if(value > m_currentWave)
+            {
+                m_currentWave = value;
+                onWaveChange?.Invoke(m_currentWave);
+            }
+        }
+    }
     void Awake()
     {
         if (instance == null)

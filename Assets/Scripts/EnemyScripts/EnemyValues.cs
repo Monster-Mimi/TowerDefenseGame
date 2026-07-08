@@ -8,4 +8,11 @@ public class EnemyValues : MonoBehaviour
     {
         finalHitPoints = hitPoints * CurrentGameData.instance.enemyHpMultiplier;
     }
+    void OnDestroy()
+    {
+        if(SpawnManager.Instance != null)
+        {
+            SpawnManager.Instance.LowerEnemyCount();
+        }
+    }
 }
