@@ -277,7 +277,7 @@ MonoBehaviour:
   bulletSpeed: 14
   attackCooldown: 5
   enemyLight: {fileID: 7096202594675280695}
-  attackWindupTime: 0.5
+  attackWindupTime: 1
   targetBeamPrefab: {fileID: 8640754914420496588, guid: ca137aab2271ecc4a8df7e83e7d17873, type: 3}
 --- !u!114 &7145509068615812036
 MonoBehaviour:

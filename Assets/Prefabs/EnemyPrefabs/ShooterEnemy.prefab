@@ -206,7 +206,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd0ec15230598c49b6b2abde063c590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyValues
-  hitPoints: 40
+  hitPoints: 50
   finalHitPoints: 0
 --- !u!1 &7820726030878760138
 GameObject:

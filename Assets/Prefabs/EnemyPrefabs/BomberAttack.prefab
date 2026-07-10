@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b61fef2fbdd3a794cb8072382f6e1f65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDealDamage
-  DamageToDeal: 50
+  DamageToDeal: 40
 --- !u!61 &646706739253281696
 BoxCollider2D:
   m_ObjectHideFlags: 0

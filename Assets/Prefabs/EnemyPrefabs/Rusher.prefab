@@ -201,7 +201,7 @@ MonoBehaviour:
     m_Bits: 8
   enemySightRadius: 10
   intervalForCheck: 0.25
-  delayBeforeNextAttack: 0.6
+  delayBeforeNextAttack: 0.25
   enemyLight: {fileID: 1174461123014114748}
   attackWindupTime: 0.5
 --- !u!114 &1997331979619161155
@@ -216,7 +216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd0ec15230598c49b6b2abde063c590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyValues
-  hitPoints: 25
+  hitPoints: 70
   finalHitPoints: 0
 --- !u!61 &2723886793560258632
 BoxCollider2D:

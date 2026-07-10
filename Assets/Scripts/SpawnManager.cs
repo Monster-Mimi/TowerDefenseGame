@@ -14,7 +14,7 @@ public class SpawnManager : MonoBehaviour
     void Start()
     {
         Instance = this;
-        StartCoroutine(StartWave(CurrentGameData.instance.currentWave));
+        StartCoroutine(StartWave(1));
     }
     void SpawnMeleeEnemy(GameObject meleeEnemy)
     {
@@ -46,18 +46,26 @@ public class SpawnManager : MonoBehaviour
     IEnumerator StartWave(int currentWave)
     {
         Wave wave = waves[currentWave - 1];
-        List<GameObject> meleeEnemies = wave.meleeEnemiesToSpawn;
-        List<GameObject> rangedEnemies = wave.rangedEnemiesToSpawn;
-        enemyCount = meleeEnemies.Count + rangedEnemies.Count;
-        foreach(GameObject meleeEnemy in meleeEnemies)
+        foreach(EnemyGroup group in wave.enemiesToSpawn)
         {
-            SpawnMeleeEnemy(meleeEnemy);
-            yield return new WaitForSeconds(0.1f);
-        }
-        foreach(GameObject rangedEnemy in rangedEnemies)
-        {
-            SpawnRangedEnemy(rangedEnemy);
-            yield return new WaitForSeconds(0.1f);
+            if(group.spawnInBack)
+            {
+                for (int i = 0; i < group.enemyCount; i++)
+                {
+                    SpawnRangedEnemy(group.enemy);
+                    enemyCount++;
+                    yield return new WaitForSeconds(0.1f);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < group.enemyCount; i++)
+                {
+                    SpawnMeleeEnemy(group.enemy);
+                    enemyCount++;
+                    yield return new WaitForSeconds(0.1f);
+                }
+            }
         }
     }
 }
@@ -65,6 +73,12 @@ public class SpawnManager : MonoBehaviour
 public class Wave
 {
     public int waveNumber;
-    public List<GameObject> meleeEnemiesToSpawn;
-    public List<GameObject> rangedEnemiesToSpawn;
+    public List<EnemyGroup> enemiesToSpawn;
+}
+[System.Serializable]
+public class EnemyGroup
+{
+    public GameObject enemy;
+    public int enemyCount;
+    public bool spawnInBack;
 }

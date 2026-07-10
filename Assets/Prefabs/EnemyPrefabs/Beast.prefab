@@ -247,9 +247,9 @@ MonoBehaviour:
     m_Bits: 8
   enemySightRadius: 10
   intervalForCheck: 0.25
-  delayBeforeNextAttack: 0.8
+  delayBeforeNextAttack: 1
   enemyLight: {fileID: 9052520478524542284}
-  attackWindupTime: 0.5
+  attackWindupTime: 0.7
 --- !u!50 &8973461567222704514
 Rigidbody2D:
   serializedVersion: 5

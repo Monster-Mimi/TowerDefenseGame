@@ -118,7 +118,7 @@ MonoBehaviour:
   speed: 2.5
   isAttacking: 0
   enemyAttackOffset: 10
-  attackInterval: 0.2
+  attackInterval: 0.4
   intervalForCheck: 0.2
   enemyLight: {fileID: 9078729261387994629}
 --- !u!114 &8519478709677954563
@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd0ec15230598c49b6b2abde063c590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyValues
-  hitPoints: 200
+  hitPoints: 100
   finalHitPoints: 0
 --- !u!61 &9062022352442875703
 BoxCollider2D:

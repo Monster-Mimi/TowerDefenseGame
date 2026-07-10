@@ -92,7 +92,7 @@ public class BomberEnemy : MonoBehaviour
         }
         if (currentTarget == null)
         {
-            GameObject[] player = GameObject.FindGameObjectsWithTag("Defense");
+            GameObject[] player = GameObject.FindGameObjectsWithTag("Player");
             if (player.Length > 0)
             {
                 currentTarget = player[0].transform;

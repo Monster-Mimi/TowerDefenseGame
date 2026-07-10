@@ -274,7 +274,7 @@ MonoBehaviour:
     m_Bits: 8
   enemySightRadius: 10
   intervalForCheck: 0.25
-  delayBeforeNextAttack: 0.8
+  delayBeforeNextAttack: 0.5
   enemyLight: {fileID: 4360870686691526000}
   attackWindupTime: 0.5
 --- !u!114 &8141419734562493716
@@ -289,5 +289,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd0ec15230598c49b6b2abde063c590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyValues
-  hitPoints: 50
+  hitPoints: 100
   finalHitPoints: 0
