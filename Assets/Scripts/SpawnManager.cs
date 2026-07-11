@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SpawnManager : MonoBehaviour
 {
@@ -12,10 +13,12 @@ public class SpawnManager : MonoBehaviour
     public int enemyCount;
     public int waveProgression;
     [SerializeField] private List<Wave> waves = new List<Wave>();
+    [SerializeField] private Button startWaveButton;
     void Start()
     {
         Instance = this;
-        StartCoroutine(StartWave(1));
+        startWaveButton.gameObject.SetActive(true);
+        waveProgression++;
     }
     void SpawnMeleeEnemy(GameObject meleeEnemy)
     {
@@ -38,18 +41,23 @@ public class SpawnManager : MonoBehaviour
     public void LowerEnemyCount()
     {
         enemyCount--;
-        if(enemyCount == 0)
+        if(enemyCount == 0 && waveProgression != 3)
         {
             waveProgression++;
             StartCoroutine(StartWave(CurrentGameData.instance.currentWave));
             return;
         }
-        if (waveProgression == 3)
+        if (waveProgression == 3 && enemyCount == 0)
         {
             waveProgression = 0;
             CurrentGameData.instance.currentWave++;
-            StartCoroutine(StartWave(CurrentGameData.instance.currentWave));
+            startWaveButton.gameObject.SetActive(true);
         }
+    }
+    public void StartButton()
+    {
+        StartCoroutine(StartWave(CurrentGameData.instance.currentWave));
+        startWaveButton.gameObject.SetActive(false);
     }
     IEnumerator StartWave(int currentWave)
     {

@@ -36,7 +36,7 @@ public class CurrentGameData : MonoBehaviour
         }
     }
     public static event Action<int> onMoneyChange;
-    private int m_Money = 100;
+    private int m_Money = 1000;
     public int money 
     {
         get { return m_Money; }
