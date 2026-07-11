@@ -8,7 +8,7 @@ public class MeleeSummon : MonoBehaviour
     [SerializeField] private LayerMask targetLayer;
     private int speed = 3;
     private Rigidbody2D summonRb;
-    private float attackDistance = 2f;
+    private float attackDistance = 1.4f;
     private bool isAttackRunning;
     [SerializeField] private GameObject summonAttack;
     private float summonAttackOffset = 1;

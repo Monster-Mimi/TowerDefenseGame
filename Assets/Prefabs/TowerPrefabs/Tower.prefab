@@ -179,9 +179,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1f265cdca16fa0448093a694fa52c91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
-  hitPoints: 200
+  hitPoints: 250
   finalHitPoints: 0
-  placementCost: 50
+  maxHp: 0
+  placementCost: 250
   placementCooldown: 5
   energyUse: 0
   typeOfTower: Defense
+  damageMuiltiplayerFromCore: 1

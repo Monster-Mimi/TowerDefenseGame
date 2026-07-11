@@ -6,10 +6,11 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
-    float meleeRadius = 20f;
-    float rangedRadius = 25f;
+    float meleeRadius = 40f;
+    float rangedRadius = 52f;
     public static SpawnManager Instance;
     public int enemyCount;
+    public int waveProgression;
     [SerializeField] private List<Wave> waves = new List<Wave>();
     void Start()
     {
@@ -39,6 +40,13 @@ public class SpawnManager : MonoBehaviour
         enemyCount--;
         if(enemyCount == 0)
         {
+            waveProgression++;
+            StartCoroutine(StartWave(CurrentGameData.instance.currentWave));
+            return;
+        }
+        if (waveProgression == 3)
+        {
+            waveProgression = 0;
             CurrentGameData.instance.currentWave++;
             StartCoroutine(StartWave(CurrentGameData.instance.currentWave));
         }
@@ -67,6 +75,11 @@ public class SpawnManager : MonoBehaviour
                 }
             }
         }
+    }
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        CancelInvoke();
     }
 }
 [System.Serializable]

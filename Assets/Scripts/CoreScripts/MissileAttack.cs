@@ -8,7 +8,7 @@ public class MissileAttack : MonoBehaviour
     [SerializeField] private GameObject exploadEffect;
     private Rigidbody2D missileRb;
     private float speed = 5;
-    private int damage = 20;
+    private int damage = 30;
     private float damageMuiltiplayer = 1;
     private GameObject effect;
     private bool isAttackRunning;

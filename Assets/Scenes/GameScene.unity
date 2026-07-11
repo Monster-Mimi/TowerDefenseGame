@@ -197,7 +197,7 @@ Transform:
   m_GameObject: {fileID: 47806460}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.3851404, y: -1.3745633, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -490,16 +490,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
   enemyCount: 0
+  waveProgression: 0
   waves:
   - waveNumber: 1
     enemiesToSpawn:
     - enemy: {fileID: 7846310975627821054, guid: 427ec665ff4a3ca4684d4919d2701f0c, type: 3}
-      enemyCount: 5
+      enemyCount: 4
       spawnInBack: 0
   - waveNumber: 2
     enemiesToSpawn:
     - enemy: {fileID: 7846310975627821054, guid: 427ec665ff4a3ca4684d4919d2701f0c, type: 3}
-      enemyCount: 5
+      enemyCount: 4
       spawnInBack: 0
     - enemy: {fileID: 3166012869426616444, guid: 68a36f2179123f24889fb04e1979b670, type: 3}
       enemyCount: 2

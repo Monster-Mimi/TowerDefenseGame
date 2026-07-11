@@ -5,11 +5,11 @@ using UnityEngine.InputSystem;
 public class BombAttack : MonoBehaviour
 {
     private float timeToAttack = 0;
-    private float attackSpeed = 0.5f;
+    private float attackSpeed = 0.7f;
     private float attackOffset = 1.5f;
     private int bulletSpeed = 7;
     [SerializeField] private GameObject bombAttackPrefab;
-    private int damage = 5;
+    private int damage = 10;
     private float damageMuiltiplayer = 1;
     public void PreformBombAttack()
     {

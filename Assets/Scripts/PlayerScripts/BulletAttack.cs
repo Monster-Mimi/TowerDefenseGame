@@ -10,7 +10,7 @@ public class BulletAttack : MonoBehaviour
     private float attackOffset = 1.5f;
     private int bulletSpeed = 7;
     [SerializeField] private GameObject bulletAttackPrefab;
-    private int damage = 20;
+    private int damage = 25;
     private float damageMuiltiplayer = 1;
     public void PreformGunAttack()
     {

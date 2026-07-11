@@ -121,10 +121,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
   hitPoints: 50
   finalHitPoints: 0
-  placementCost: 50
+  maxHp: 0
+  placementCost: 250
   placementCooldown: 10
   energyUse: 0
   typeOfTower: Power
+  damageMuiltiplayerFromCore: 1
 --- !u!61 &-112507556039763889
 BoxCollider2D:
   m_ObjectHideFlags: 0

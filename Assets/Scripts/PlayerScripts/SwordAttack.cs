@@ -10,7 +10,7 @@ public class SwordAttack : MonoBehaviour
     private float attackOffset = 1.5f;
     [SerializeField] private GameObject swordAttackPrefab;
     private GameObject hitBox;
-    private int damage = 50;
+    private int damage = 34;
     private float damageMuiltiplayer = 1;
     public void PreformSwordAttack()
     {

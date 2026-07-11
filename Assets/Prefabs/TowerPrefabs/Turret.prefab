@@ -118,8 +118,7 @@ MonoBehaviour:
   fireRateSlowDown: 0.2
   baseFireRate: 1
   projectileOffset: 1
-  damage: 10
-  damageMuiltiplayer: 1
+  damage: 20
   projectile: {fileID: 9044442888617226194, guid: 19c47c11996e7da49a20ed0055ed64af, type: 3}
   attackSpeed: 7
 --- !u!61 &2548597525441267202
@@ -207,9 +206,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1f265cdca16fa0448093a694fa52c91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
-  hitPoints: 100
+  hitPoints: 70
   finalHitPoints: 0
-  placementCost: 50
+  maxHp: 0
+  placementCost: 500
   placementCooldown: 5
   energyUse: 2
   typeOfTower: Attack
+  damageMuiltiplayerFromCore: 1
