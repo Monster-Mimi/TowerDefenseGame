@@ -1,5 +1,7 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameUI : MonoBehaviour
 {
@@ -8,6 +10,11 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI energy;
     [SerializeField] private TextMeshProUGUI energyInUse;
     [SerializeField] private TextMeshProUGUI wave;
+    [SerializeField] private TextMeshProUGUI[] Towers;
+    private GameObject[] player;
+    private PlayerSpawnTower spawnTowerScript;
+    
+
     void Awake()
     {
         playerHealth.text = "Health:" + CurrentGameData.instance.playerHealth;
@@ -15,6 +22,13 @@ public class GameUI : MonoBehaviour
         energy.text = "Energy:" + CurrentGameData.instance.energy;
         energyInUse.text = "Energy In Use:" + CurrentGameData.instance.energyInUse;
         wave.text = "Wave:" + CurrentGameData.instance.currentWave;
+        for(int i = 0; i < PreGameStartData.instance.currentSelectedTowers.Count; i++)
+        {
+            GameObject tower = PreGameStartData.instance.currentSelectedTowers[i];
+            Towers[i].text = (i+1).ToString() + ":" + tower.name;
+        }
+        player = GameObject.FindGameObjectsWithTag("Player");
+        spawnTowerScript = player[0].gameObject.GetComponent<PlayerSpawnTower>();
     }
     void OnEnable()
     {
@@ -52,5 +66,9 @@ public class GameUI : MonoBehaviour
     void ChangeWaveValue(int value)
     {
         wave.text = "Wave:" + value;
+    }
+    public void TowerButton(int value)
+    {
+        spawnTowerScript.CreateTowerPreview(value);
     }
 }

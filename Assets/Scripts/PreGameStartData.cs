@@ -28,7 +28,7 @@ public class PreGameStartData : MonoBehaviour
         get { return m_currentSelectedTowers; }
         set
         {
-            if(value != null)
+            if (value != null)
             {
                 m_currentSelectedTowers = value;
             }

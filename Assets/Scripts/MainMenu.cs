@@ -18,7 +18,7 @@ public class MainMenu : MonoBehaviour
     public void AddTower(GameObject selectedTower)
     {
         List<GameObject> currentTowerList = PreGameStartData.instance.currentSelectedTowers;
-        if(currentTowerList.Count >= 4)
+        if(currentTowerList.Count >= 5)
         {
             currentTowerList.RemoveAt(0);
             currentTowerList.Add(selectedTower);

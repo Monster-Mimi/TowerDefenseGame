@@ -6,12 +6,13 @@ public class TowerValues : MonoBehaviour
     public int finalHitPoints;
     public int maxHp;
     public int placementCost;
-    public int placementCooldown;
     public int energyUse;
     public string typeOfTower;
     public float damageMuiltiplayerFromCore = 1;
+    public bool isPreview = false;
     void Start()
     {
+        Debug.Log("running");
         finalHitPoints = hitPoints;
         maxHp = finalHitPoints;
         CurrentGameData.instance.energyInUse += energyUse;
@@ -28,6 +29,9 @@ public class TowerValues : MonoBehaviour
     }
     void OnDestroy()
     {
-        CurrentGameData.instance.energyInUse -= energyUse;
+        if(isPreview == false)
+        {
+            CurrentGameData.instance.energyInUse -= energyUse;
+        }
     }
 }
