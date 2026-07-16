@@ -12,7 +12,8 @@ public class SolarPanelTower : MonoBehaviour
     }
     void OnDestroy()
     {
-        if(isEnergyZapped == false)
+        TowerValues towerValuesScript = GetComponent<TowerValues>();
+        if(isEnergyZapped == false && towerValuesScript.isPreview == false)
         {
             CurrentGameData.instance.energy -= energyGain;
         }

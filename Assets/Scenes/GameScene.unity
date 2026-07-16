@@ -390,10 +390,10 @@ MonoBehaviour:
   finalHitPoints: 0
   maxHp: 0
   placementCost: 0
-  placementCooldown: 0
   energyUse: 0
   typeOfTower: 
   damageMuiltiplayerFromCore: 0
+  isPreview: 0
 --- !u!114 &49356506
 MonoBehaviour:
   m_ObjectHideFlags: 0

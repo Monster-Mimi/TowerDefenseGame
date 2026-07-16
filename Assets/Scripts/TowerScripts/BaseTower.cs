@@ -38,4 +38,22 @@ public class BaseTower : MonoBehaviour
             }
         }
     }
+    public int CalculateDamage(int damage)
+    {
+        int finalDamage = damage;
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
+        {
+            finalDamage /= 2;
+        }
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
+        {
+            finalDamage *= 2;
+        }
+        TowerValues towerValuesScript = GetComponent<TowerValues>();
+        if (towerValuesScript != null)
+        {
+            finalDamage = (int)(finalDamage * towerValuesScript.damageMuiltiplayerFromCore);
+        }
+        return finalDamage;
+    }
 }

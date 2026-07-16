@@ -12,7 +12,6 @@ public class TowerValues : MonoBehaviour
     public bool isPreview = false;
     void Start()
     {
-        Debug.Log("running");
         finalHitPoints = hitPoints;
         maxHp = finalHitPoints;
         CurrentGameData.instance.energyInUse += energyUse;
