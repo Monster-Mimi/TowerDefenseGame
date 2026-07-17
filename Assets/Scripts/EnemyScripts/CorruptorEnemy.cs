@@ -156,6 +156,7 @@ public class CorruptorEnemy : MonoBehaviour
     }
     void OnDestroy()
     {
+        if (!gameObject.scene.isLoaded) return;
         Destroy(c_beamHitBox);
         Destroy(c_beamVisual);
     }

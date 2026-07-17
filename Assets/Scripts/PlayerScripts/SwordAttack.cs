@@ -51,7 +51,8 @@ public class SwordAttack : MonoBehaviour
     }
     void OnDestroy()
     {
-        if(hitBox != null)
+        if (!gameObject.scene.isLoaded) return;
+        if (hitBox != null)
         {
             Destroy(hitBox);
         }

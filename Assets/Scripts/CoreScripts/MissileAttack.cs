@@ -65,7 +65,8 @@ public class MissileAttack : MonoBehaviour
     }
     void OnDestroy()
     {
-        if(effect != null)
+        if (!gameObject.scene.isLoaded) return;
+        if (effect != null)
         {
             Destroy(effect);
         }

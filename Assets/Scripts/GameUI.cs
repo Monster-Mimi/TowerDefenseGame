@@ -40,6 +40,7 @@ public class GameUI : MonoBehaviour
     }
     void OnDisable()
     {
+        if (!gameObject.scene.isLoaded) return;
         CurrentGameData.onPlayerHealthChange -= ChangeHealthValue;
         CurrentGameData.onMoneyChange -= ChangeMoneyValue;
         CurrentGameData.onEnergyChange -= ChangeEnergyValue;

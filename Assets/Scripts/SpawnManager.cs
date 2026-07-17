@@ -86,6 +86,7 @@ public class SpawnManager : MonoBehaviour
     }
     void OnDisable()
     {
+        if (!gameObject.scene.isLoaded) return;
         StopAllCoroutines();
         CancelInvoke();
     }

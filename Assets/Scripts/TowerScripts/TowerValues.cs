@@ -28,7 +28,8 @@ public class TowerValues : MonoBehaviour
     }
     void OnDestroy()
     {
-        if(isPreview == false)
+        if (!gameObject.scene.isLoaded) return;
+        if (isPreview == false)
         {
             CurrentGameData.instance.energyInUse -= energyUse;
         }

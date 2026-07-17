@@ -10,7 +10,8 @@ public class EnemyValues : MonoBehaviour
     }
     void OnDestroy()
     {
-        if(SpawnManager.Instance != null)
+        if (!gameObject.scene.isLoaded) return;
+        if (SpawnManager.Instance != null)
         {
             SpawnManager.Instance.LowerEnemyCount();
         }

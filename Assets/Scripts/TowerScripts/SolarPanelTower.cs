@@ -12,6 +12,7 @@ public class SolarPanelTower : MonoBehaviour
     }
     void OnDestroy()
     {
+        if (!gameObject.scene.isLoaded) return;
         TowerValues towerValuesScript = GetComponent<TowerValues>();
         if(isEnergyZapped == false && towerValuesScript.isPreview == false)
         {

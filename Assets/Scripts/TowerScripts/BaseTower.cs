@@ -24,7 +24,7 @@ public class BaseTower : MonoBehaviour
     }
     public float projectileOffset;
     public int damage;
-    public void FindTarget()
+    public virtual void FindTarget()
     {
         float shorestDistance = Mathf.Infinity;
         Collider2D[] objectsInView = Physics2D.OverlapCircleAll(transform.position, sightRadius, targetLayer);

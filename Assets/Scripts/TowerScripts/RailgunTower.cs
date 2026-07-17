@@ -45,7 +45,8 @@ public class RailgunTower : BaseTower
     }
     void OnDestroy()
     {
-        if(railgunAttack != null)
+        if (!gameObject.scene.isLoaded) return;
+        if (railgunAttack != null)
         {
             Destroy(railgunAttack);
         }

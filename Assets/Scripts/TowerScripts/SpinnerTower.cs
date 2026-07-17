@@ -36,6 +36,7 @@ public class SpinnerTower : BaseTower
     }
     void OnDestroy()
     {
+        if (!gameObject.scene.isLoaded) return;
         Destroy(towerAttack);
     }
 }

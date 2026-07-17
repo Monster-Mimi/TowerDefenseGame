@@ -33,6 +33,7 @@ public class TargetterEnemy : ShooterEnemy
     }
     void OnDestroy()
     {
+        if (!gameObject.scene.isLoaded) return;
         Destroy(targetBeam);
     }
 }

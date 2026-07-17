@@ -35,6 +35,7 @@ public class EnemyDealDamage : MonoBehaviour
     }
     void OnDisable()
     {
+        if (!gameObject.scene.isLoaded) return;
         alreadyHitTargets.Clear();
     }
 }

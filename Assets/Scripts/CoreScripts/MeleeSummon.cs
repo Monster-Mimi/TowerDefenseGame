@@ -98,7 +98,8 @@ public class MeleeSummon : MonoBehaviour
     }
     void OnDestroy()
     {
-        if(currentSummonAttack != null)
+        if (!gameObject.scene.isLoaded) return;
+        if (currentSummonAttack != null)
         {
             Destroy(currentSummonAttack);
         }
