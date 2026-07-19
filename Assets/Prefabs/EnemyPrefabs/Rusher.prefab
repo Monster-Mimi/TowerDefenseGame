@@ -218,6 +218,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyValues
   hitPoints: 70
   finalHitPoints: 0
+  stunTime: 1.5
 --- !u!61 &2723886793560258632
 BoxCollider2D:
   m_ObjectHideFlags: 0

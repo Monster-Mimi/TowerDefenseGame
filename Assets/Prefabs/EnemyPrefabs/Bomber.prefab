@@ -203,3 +203,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyValues
   hitPoints: 100
   finalHitPoints: 0
+  stunTime: 1.5

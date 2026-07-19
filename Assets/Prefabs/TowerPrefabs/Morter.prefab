@@ -184,7 +184,7 @@ MonoBehaviour:
   finalHitPoints: 0
   maxHp: 75
   placementCost: 1500
-  energyUse: 0
+  energyUse: 5
   typeOfTower: Attack
   damageMuiltiplayerFromCore: 1
   isPreview: 0
