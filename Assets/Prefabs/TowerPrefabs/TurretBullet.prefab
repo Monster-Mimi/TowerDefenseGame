@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2292839612582974711}
   - component: {fileID: -4155844237381628440}
   - component: {fileID: -1538584280571217986}
+  - component: {fileID: -1578446918218264306}
   m_Layer: 0
   m_Name: TurretBullet
   m_TagString: Attack
@@ -183,3 +184,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a875904a62a1cfa428c0f40249e4f43b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestoryProjectiles
+--- !u!114 &-1578446918218264306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9044442888617226194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a23c090c6a39e94d9c3e83497fa4144, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyProjectilesOnContact

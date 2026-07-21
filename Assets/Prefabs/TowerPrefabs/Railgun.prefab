@@ -108,7 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RailgunTower
   currentTarget: {fileID: 0}
-  sightRadius: 7.5
+  sightRadius: 12.5
   targetLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -136,10 +136,10 @@ MonoBehaviour:
   finalHitPoints: 0
   maxHp: 0
   placementCost: 1000
-  placementCooldown: 8
   energyUse: 4
   typeOfTower: Attack
   damageMuiltiplayerFromCore: 1
+  isPreview: 0
 --- !u!61 &1813361046625475027
 BoxCollider2D:
   m_ObjectHideFlags: 0

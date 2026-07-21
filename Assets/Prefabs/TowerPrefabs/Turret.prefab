@@ -108,7 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretTower
   currentTarget: {fileID: 0}
-  sightRadius: 5
+  sightRadius: 8
   targetLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -120,7 +120,7 @@ MonoBehaviour:
   projectileOffset: 1
   damage: 20
   projectile: {fileID: 9044442888617226194, guid: 19c47c11996e7da49a20ed0055ed64af, type: 3}
-  attackSpeed: 7
+  attackSpeed: 10
 --- !u!61 &2548597525441267202
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -210,7 +210,7 @@ MonoBehaviour:
   finalHitPoints: 0
   maxHp: 0
   placementCost: 500
-  placementCooldown: 5
   energyUse: 2
   typeOfTower: Attack
   damageMuiltiplayerFromCore: 1
+  isPreview: 0

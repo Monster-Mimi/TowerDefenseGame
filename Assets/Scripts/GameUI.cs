@@ -11,6 +11,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI energyInUse;
     [SerializeField] private TextMeshProUGUI wave;
     [SerializeField] private TextMeshProUGUI[] Towers;
+    [SerializeField] private TextMeshProUGUI[] TowerData;
     private GameObject[] player;
     private PlayerSpawnTower spawnTowerScript;
     
@@ -26,6 +27,8 @@ public class GameUI : MonoBehaviour
         {
             GameObject tower = PreGameStartData.instance.currentSelectedTowers[i];
             Towers[i].text = (i+1).ToString() + ":" + tower.name;
+            TowerValues towerValuesScript = tower.GetComponent<TowerValues>();
+            TowerData[i].text = "$" + towerValuesScript.placementCost + ",E" + towerValuesScript.energyUse; 
         }
         player = GameObject.FindGameObjectsWithTag("Player");
         spawnTowerScript = player[0].gameObject.GetComponent<PlayerSpawnTower>();
