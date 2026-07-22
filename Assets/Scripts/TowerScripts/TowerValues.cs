@@ -3,6 +3,7 @@ using UnityEngine;
 public class TowerValues : MonoBehaviour
 {
     [SerializeField] private int hitPoints;
+    [SerializeField] private GameObject coreManagerObj;
     public int finalHitPoints;
     public int maxHp;
     public int placementCost;
@@ -32,6 +33,11 @@ public class TowerValues : MonoBehaviour
         if (isPreview == false)
         {
             CurrentGameData.instance.energyInUse -= energyUse;
+        }
+        if(gameObject.tag == "Core")
+        {
+            CoreManager coreManager = coreManagerObj.GetComponent<CoreManager>();
+            coreManager.LoadLossScreen();
         }
     }
 }

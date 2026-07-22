@@ -1,7 +1,7 @@
 using UnityEngine;
 public class CameraFollowPlayer : MonoBehaviour
 {
-    [SerializeField] private Transform playerTramsform;
+    public Transform playerTramsform;
     private float smoothSpeed = 5f;
     private Vector3 cameraOffset = new Vector3(0, 0, -10);
     void LateUpdate()
