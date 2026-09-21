@@ -167,7 +167,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 7
 --- !u!114 &5546678972702432678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,6 +181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
   hitPoints: 75
+  coreManagerObj: {fileID: 0}
   finalHitPoints: 0
   maxHp: 75
   placementCost: 1500
@@ -210,6 +211,7 @@ MonoBehaviour:
   timeTillNextAttack: 0
   fireRateSlowDown: 0.5
   baseFireRate: 3
+  towerName: Morter
   projectileOffset: 0
   damage: 50
   markPrefab: {fileID: 3245565862815279360, guid: c6cd0bfcb896019408bcc448de4ec59b, type: 3}

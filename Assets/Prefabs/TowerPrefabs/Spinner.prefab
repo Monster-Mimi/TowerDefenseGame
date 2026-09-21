@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
   hitPoints: 125
+  coreManagerObj: {fileID: 0}
   finalHitPoints: 0
   maxHp: 125
   placementCost: 750
@@ -137,8 +138,9 @@ MonoBehaviour:
   timeTillNextAttack: 0
   fireRateSlowDown: 0.2
   baseFireRate: 0.5
+  towerName: Spinner
   projectileOffset: 0
-  damage: 20
+  damage: 25
   towerAttackPrefab: {fileID: 2968133507670268414, guid: 72db29cf5e48e924a8625c633ce48b1b, type: 3}
 --- !u!61 &4558417107347648036
 BoxCollider2D:
@@ -212,4 +214,4 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 7

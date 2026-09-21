@@ -9,7 +9,7 @@ public class BombAttack : MonoBehaviour
     private float attackOffset = 1.5f;
     private int bulletSpeed = 7;
     [SerializeField] private GameObject bombAttackPrefab;
-    private int damage = 10;
+    private int damage = 20;
     private float damageMuiltiplayer = 1;
     public void PreformBombAttack()
     {

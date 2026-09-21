@@ -50,6 +50,7 @@ public class SpawnManager : MonoBehaviour
         if (waveProgression == 3 && enemyCount == 0)
         {
             waveProgression = 0;
+            CurrentGameData.instance.isWaveActive = false;
             CurrentGameData.instance.currentWave++;
             startWaveButton.gameObject.SetActive(true);
         }
@@ -57,6 +58,7 @@ public class SpawnManager : MonoBehaviour
     public void StartButton()
     {
         StartCoroutine(StartWave(CurrentGameData.instance.currentWave));
+        CurrentGameData.instance.isWaveActive = true;
         startWaveButton.gameObject.SetActive(false);
     }
     IEnumerator StartWave(int currentWave)

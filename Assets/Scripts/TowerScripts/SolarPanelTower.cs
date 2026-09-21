@@ -2,9 +2,9 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class SolarPanelTower : MonoBehaviour
+public class SolarPanelTower : BaseTower
 {
-    private int energyGain = 2;
+    private int energyGain = 4;
     private bool isEnergyZapped;
     void Start()
     {

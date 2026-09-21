@@ -8,7 +8,7 @@ public class MissileAttack : MonoBehaviour
     [SerializeField] private GameObject exploadEffect;
     private Rigidbody2D missileRb;
     private float speed = 5;
-    private int damage = 30;
+    private int damage = 50;
     private float damageMuiltiplayer = 1;
     private GameObject effect;
     private bool isAttackRunning;
@@ -46,19 +46,19 @@ public class MissileAttack : MonoBehaviour
     private IEnumerator SpawnAttack()
     {
         missileRb.linearVelocity = Vector2.zero;
-        int damageValue = damage;
+        float damageValue = damage;
         if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
         {
             damageValue = damageValue / 2;
         }
         else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
         {
-            damageValue = damageValue * 2;
+            damageValue = damageValue * 1.5f;
         }
         damageValue = (int)(damageValue * damageMuiltiplayer);
          effect = Instantiate(exploadEffect, transform.position, exploadEffect.transform.rotation);
         TowerDealDamage effectDamage = effect.gameObject.GetComponent<TowerDealDamage>();
-        effectDamage.DamageToDeal = damageValue;
+        effectDamage.DamageToDeal = (int)damageValue;
         yield return new WaitForSeconds(0.3f);
         Destroy(effect);
         Destroy(gameObject);

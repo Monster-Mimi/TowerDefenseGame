@@ -6,6 +6,7 @@ public class MainMenu : MonoBehaviour
 {
     private const int gameSceneSceneNumber = 2;
     private const int gameSceneUISceneNumber = 3;
+    private const int startSceneSceneNumber = 0;
     public void SetWeapon(string weapon)
     {
         PreGameStartData.instance.currentWeapon = weapon;
@@ -36,5 +37,9 @@ public class MainMenu : MonoBehaviour
     public void ChooseCoreType(int coreTypeIndex)
     {
        PreGameStartData.instance.coreType = (PreGameStartData.CoreType)coreTypeIndex;
+    }
+    public void ReturnToStartScreen()
+    {
+        SceneManager.LoadScene(startSceneSceneNumber);
     }
 }

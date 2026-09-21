@@ -127,6 +127,7 @@ public class CurrentGameData : MonoBehaviour
             }
         }
     }
+    public bool isWaveActive;
     void Awake()
     {
         if (instance == null)

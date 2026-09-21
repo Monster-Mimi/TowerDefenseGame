@@ -18,6 +18,11 @@ public class SummonCore : MonoBehaviour
     {
         while (true)
         {
+            if (!CurrentGameData.instance.isWaveActive)
+            {
+                yield return null;
+                continue;
+            }
             float randomAngle = Random.Range(0f, 360f);
             float angleInRadians = randomAngle * Mathf.Deg2Rad;
             Vector2 spawnDirection = new Vector2(Mathf.Cos(angleInRadians), Mathf.Sin(angleInRadians));

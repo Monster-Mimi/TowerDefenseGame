@@ -24,17 +24,7 @@ public class TurretTower : BaseTower
     }
     private void FireProjectile()
     {
-        int damageValue = damage;
-        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
-        {
-            damageValue = damageValue / 2;
-        }
-        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
-        {
-            damageValue = damageValue * 2;
-        }
-        TowerValues towerValuesScript = GetComponent<TowerValues>();
-        damageValue = (int)(damageValue * towerValuesScript.damageMuiltiplayerFromCore);
+        int damageValue = CalculateDamage(damage);
         float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
         Vector2 direction = (currentTarget.transform.position - transform.position).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;

@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
   hitPoints: 60
+  coreManagerObj: {fileID: 0}
   finalHitPoints: 0
   maxHp: 60
   placementCost: 1000
@@ -187,7 +188,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 7
 --- !u!114 &2828697869187002016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,6 +211,7 @@ MonoBehaviour:
   timeTillNextAttack: 0
   fireRateSlowDown: 0.3
   baseFireRate: 1
+  towerName: Stunner
   projectileOffset: 2
   damage: 0
   projectile: {fileID: 1772386793733626377, guid: 50bdd6458292ab443b87787152f4e2da, type: 3}

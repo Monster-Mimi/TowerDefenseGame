@@ -10,6 +10,7 @@ public class BaseTower : MonoBehaviour
     public float timeTillNextAttack;
     public float fireRateSlowDown;
     public float baseFireRate;
+    public string towerName;
     public float fireRate
     {
         get
@@ -40,20 +41,20 @@ public class BaseTower : MonoBehaviour
     }
     public int CalculateDamage(int damage)
     {
-        int finalDamage = damage;
+        float finalDamage = damage;
         if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
         {
             finalDamage /= 2;
         }
         else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
         {
-            finalDamage *= 2;
+            finalDamage *= 1.5f;
         }
         TowerValues towerValuesScript = GetComponent<TowerValues>();
         if (towerValuesScript != null)
         {
-            finalDamage = (int)(finalDamage * towerValuesScript.damageMuiltiplayerFromCore);
+            finalDamage = finalDamage * towerValuesScript.damageMuiltiplayerFromCore;
         }
-        return finalDamage;
+        return (int)(finalDamage);
     }
 }

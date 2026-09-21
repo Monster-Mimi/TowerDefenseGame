@@ -167,7 +167,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 7
 --- !u!114 &4813373639507053322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,7 +181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretTower
   currentTarget: {fileID: 0}
-  sightRadius: 10
+  sightRadius: 11
   targetLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -190,6 +190,7 @@ MonoBehaviour:
   timeTillNextAttack: 0
   fireRateSlowDown: 0.03
   baseFireRate: 0.2
+  towerName: Minigunner
   projectileOffset: 2
   damage: 20
   projectile: {fileID: 9044442888617226194, guid: 19c47c11996e7da49a20ed0055ed64af, type: 3}
@@ -207,6 +208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
   hitPoints: 150
+  coreManagerObj: {fileID: 0}
   finalHitPoints: 0
   maxHp: 150
   placementCost: 3000

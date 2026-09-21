@@ -7,7 +7,7 @@ public class BombPrefab : MonoBehaviour
 {
     [SerializeField] private GameObject exploadEffect;
     private Rigidbody2D bombRb;
-    private int damage = 20;
+    private int damage = 40;
     private float damageMuiltiplayer = 1;
     void Awake()
     {

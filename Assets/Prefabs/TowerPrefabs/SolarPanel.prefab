@@ -107,6 +107,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b6174366a4f74345a60710db72b9bf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SolarPanelTower
+  currentTarget: {fileID: 0}
+  sightRadius: 0
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  timeTillNextTargetCheck: 0
+  timeDelayBeforeTargetCheck: 0
+  timeTillNextAttack: 0
+  fireRateSlowDown: 0
+  baseFireRate: 0
+  towerName: Solar Panel
+  projectileOffset: 0
+  damage: 0
 --- !u!114 &7275921477409159113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120,13 +133,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
   hitPoints: 50
+  coreManagerObj: {fileID: 0}
   finalHitPoints: 0
   maxHp: 0
   placementCost: 250
-  placementCooldown: 10
   energyUse: 0
   typeOfTower: Power
   damageMuiltiplayerFromCore: 1
+  isPreview: 0
 --- !u!61 &-112507556039763889
 BoxCollider2D:
   m_ObjectHideFlags: 0

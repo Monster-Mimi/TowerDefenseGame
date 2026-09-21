@@ -69,6 +69,11 @@ public class SupportCore : MonoBehaviour
                 yield return null;
                 continue;
             }
+            if (!CurrentGameData.instance.isWaveActive)
+            {
+                yield return null;
+                continue;
+            }
             float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
             Vector2 direction = (currentTarget.transform.position - transform.position).normalized;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;

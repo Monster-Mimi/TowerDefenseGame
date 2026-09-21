@@ -117,8 +117,9 @@ MonoBehaviour:
   timeTillNextAttack: 0
   fireRateSlowDown: 0.3
   baseFireRate: 3
+  towerName: Railgun
   projectileOffset: 11
-  damage: 120
+  damage: 75
   projectile: {fileID: 329687508590266656, guid: 83b06540222359045a05538a6fbebb75, type: 3}
 --- !u!114 &5965554417719841016
 MonoBehaviour:
@@ -133,6 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerValues
   hitPoints: 100
+  coreManagerObj: {fileID: 0}
   finalHitPoints: 0
   maxHp: 0
   placementCost: 1000
