@@ -5,6 +5,10 @@ public class EnemyValues : MonoBehaviour
     [SerializeField] private int hitPoints;
     public int finalHitPoints;
     public float stunTime;
+    public float stopDistince;
+    public int enemyDamage;
+    public float fireRate;
+    public string enemyName;
     void Start()
     {
         finalHitPoints = hitPoints * CurrentGameData.instance.enemyHpMultiplier;

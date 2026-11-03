@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class ShowTowerData : MonoBehaviour
 {
@@ -10,18 +11,24 @@ public class ShowTowerData : MonoBehaviour
     public TextMeshProUGUI towerFireRate;
     public TextMeshProUGUI towerSightRadius;
     public TextMeshProUGUI towerName;
+    public Button closeUIButton;
+    public Image backDrop;
+
 
     public void FindTower()
     {
         Vector2 mousePos2d = Mouse.current.position.ReadValue();
         Vector2 realMousePos = Camera.main.ScreenToWorldPoint(new Vector3(mousePos2d.x,mousePos2d.y,-Camera.main.transform.position.z));
         Collider2D collider = Physics2D.OverlapPoint(realMousePos);
-        Debug.Log(collider);
         if (collider != null && collider.CompareTag("Tower"))
         {
-            Debug.Log("Running");
             selectedTower = collider.gameObject;
             DisplayTowerData();
+        }
+        else if(collider != null && collider.CompareTag("Enemy"))
+        {
+            selectedTower = collider.gameObject;
+            DisplayEnemyData();
         }
     }
     private void DisplayTowerData()
@@ -37,5 +44,24 @@ public class ShowTowerData : MonoBehaviour
         towerFireRate.gameObject.SetActive(true);
         towerSightRadius.gameObject.SetActive(true);
         towerHP.gameObject.SetActive(true);
+        closeUIButton.gameObject.SetActive(true);
+        towerName.gameObject.SetActive(true);
+        backDrop.gameObject.SetActive(true);
+}
+private void DisplayEnemyData()
+    {
+        EnemyValues enemyValues = selectedTower.GetComponent<EnemyValues>();
+        towerDamage.text = "Damage: " + enemyValues.enemyDamage;
+        towerFireRate.text = "Fire Rate: " + enemyValues.fireRate;
+        towerSightRadius.text = "Sight Radius: " + enemyValues.stopDistince;
+        towerName.text = enemyValues.enemyName;
+        towerHP.text = "Health: " + enemyValues.finalHitPoints;
+        towerDamage.gameObject.SetActive(true);
+        towerFireRate.gameObject.SetActive(true);
+        towerSightRadius.gameObject.SetActive(true);
+        towerHP.gameObject.SetActive(true);
+        closeUIButton.gameObject.SetActive(true);
+        towerName.gameObject.SetActive(true);
+        backDrop.gameObject.SetActive(true);
     }
 }

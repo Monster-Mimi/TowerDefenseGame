@@ -19,7 +19,7 @@ public class TargetterEnemy : ShooterEnemy
         {
             lineRenderer.positionCount = 0;
             float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
-            if(distance < stoppingDistance)
+            if(distance < stopDistance)
             {
                 lineRenderer.positionCount = 2;
                 lineRenderer.SetPosition(0, transform.position);

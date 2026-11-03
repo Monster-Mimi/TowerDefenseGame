@@ -219,6 +219,10 @@ MonoBehaviour:
   hitPoints: 70
   finalHitPoints: 0
   stunTime: 1.5
+  stopDistince: 2
+  enemyDamage: 5
+  fireRate: 0.75
+  enemyName: Rusher
 --- !u!61 &2723886793560258632
 BoxCollider2D:
   m_ObjectHideFlags: 0

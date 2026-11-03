@@ -186,7 +186,7 @@ MonoBehaviour:
     m_Bits: 8
   enemySightRadius: 15
   timeBetweenTargetChecks: 0.2
-  stoppingDistance: 5
+  stopDistance: 5
   speed: 2
   shooterProjectile: {fileID: 5631438249666729189, guid: 127cf8d91a6202d4b926dac941ceab9b, type: 3}
   enemyAttackOffset: 1
@@ -209,6 +209,10 @@ MonoBehaviour:
   hitPoints: 50
   finalHitPoints: 0
   stunTime: 1
+  stopDistince: 5
+  enemyDamage: 8
+  fireRate: 1.5
+  enemyName: Shooter
 --- !u!1 &7820726030878760138
 GameObject:
   m_ObjectHideFlags: 0

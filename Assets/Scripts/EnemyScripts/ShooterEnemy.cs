@@ -10,7 +10,7 @@ public class ShooterEnemy : MonoBehaviour
     protected float timeTillNextTargetCheck;
     public float timeBetweenTargetChecks = 0.2f;
     protected Rigidbody2D enemyRb;
-    public float stoppingDistance = 5;
+    public float stopDistance = 5;
     public float speed = 2;
     [SerializeField] GameObject shooterProjectile;
     public float enemyAttackOffset = 1f;
@@ -33,7 +33,7 @@ public class ShooterEnemy : MonoBehaviour
         if(currentTarget != null)
         {
             float distance = Vector2.Distance(transform.position,currentTarget.transform.position);
-            if(distance > stoppingDistance)
+            if(distance > stopDistance)
             {
                 Vector2 direction = (currentTarget.transform.position - transform.position).normalized;
                 enemyRb.linearVelocity = direction.normalized * speed;

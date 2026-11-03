@@ -292,3 +292,7 @@ MonoBehaviour:
   hitPoints: 100
   finalHitPoints: 0
   stunTime: 0.6
+  stopDistince: 2
+  enemyDamage: 10
+  fireRate: 1
+  enemyName: Charger

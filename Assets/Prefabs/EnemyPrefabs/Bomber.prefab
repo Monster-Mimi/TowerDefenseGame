@@ -204,3 +204,7 @@ MonoBehaviour:
   hitPoints: 100
   finalHitPoints: 0
   stunTime: 1.5
+  stopDistince: 0
+  enemyDamage: 40
+  fireRate: 0
+  enemyName: Bomber

@@ -292,3 +292,7 @@ MonoBehaviour:
   hitPoints: 500
   finalHitPoints: 0
   stunTime: 0.3
+  stopDistince: 3.5
+  enemyDamage: 25
+  fireRate: 1.7
+  enemyName: Beast

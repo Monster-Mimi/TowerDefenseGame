@@ -213,6 +213,10 @@ MonoBehaviour:
   hitPoints: 200
   finalHitPoints: 0
   stunTime: 1
+  stopDistince: 10
+  enemyDamage: 10
+  fireRate: 1
+  enemyName: Enginner
 --- !u!1 &2225911996435426022
 GameObject:
   m_ObjectHideFlags: 0

@@ -270,7 +270,7 @@ MonoBehaviour:
     m_Bits: 8
   enemySightRadius: 45
   timeBetweenTargetChecks: 0.2
-  stoppingDistance: 20
+  stopDistance: 5
   speed: 2
   shooterProjectile: {fileID: 4897049150958389526, guid: 6e8ce5446559926438d4776daaa474bb, type: 3}
   enemyAttackOffset: 1
@@ -294,3 +294,7 @@ MonoBehaviour:
   hitPoints: 50
   finalHitPoints: 0
   stunTime: 1
+  stopDistince: 5
+  enemyDamage: 50
+  fireRate: 6
+  enemyName: Targetter
