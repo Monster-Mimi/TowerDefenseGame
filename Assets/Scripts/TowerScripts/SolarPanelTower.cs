@@ -35,4 +35,7 @@ public class SolarPanelTower : BaseTower
             CurrentGameData.instance.energy += energyGain;
         }
     }
+    protected override void ApplyUniqueUpgrades()
+    {
+    }
 }

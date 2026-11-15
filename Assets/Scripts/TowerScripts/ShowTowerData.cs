@@ -13,6 +13,7 @@ public class ShowTowerData : MonoBehaviour
     public TextMeshProUGUI towerName;
     public Button closeUIButton;
     public Image backDrop;
+    public Button upgradeButton;
 
 
     public void FindTower()
@@ -47,6 +48,7 @@ public class ShowTowerData : MonoBehaviour
         closeUIButton.gameObject.SetActive(true);
         towerName.gameObject.SetActive(true);
         backDrop.gameObject.SetActive(true);
+        upgradeButton.gameObject.SetActive(true);
 }
 private void DisplayEnemyData()
     {
@@ -63,5 +65,12 @@ private void DisplayEnemyData()
         closeUIButton.gameObject.SetActive(true);
         towerName.gameObject.SetActive(true);
         backDrop.gameObject.SetActive(true);
+    }
+public void UpgradeTower()
+    {
+        IUpgradeable Upgrade = selectedTower.GetComponent<IUpgradeable>();
+        if (Upgrade == null) return;
+        Debug.Log("running");
+        Upgrade.Upgrade();
     }
 }

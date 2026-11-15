@@ -41,4 +41,7 @@ public class RailgunTower : BaseTower
             Destroy(railgunAttack);
         }
     }
+    protected override void ApplyUniqueUpgrades()
+    {
+    }
 }

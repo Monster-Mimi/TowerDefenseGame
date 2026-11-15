@@ -31,4 +31,7 @@ public class StunnerTower : BaseTower
         Rigidbody2D stunnerAttackRb = stunnerAttack.GetComponent<Rigidbody2D>();
         stunnerAttackRb.linearVelocity = direction * attackSpeed;
     }
+    protected override void ApplyUniqueUpgrades()
+    {
+    }
 }

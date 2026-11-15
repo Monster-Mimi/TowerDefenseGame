@@ -67,4 +67,7 @@ public class MorterTower : BaseTower
             }
         }
     }
+    protected override void ApplyUniqueUpgrades()
+    {
+    }
 }

@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 5573042968483996174}
   - component: {fileID: 2021799800469509080}
   - component: {fileID: 1673639142064705365}
-  - component: {fileID: 1626154341336780479}
   m_Layer: 3
   m_Name: Tower
   m_TagString: Tower
@@ -189,28 +188,3 @@ MonoBehaviour:
   typeOfTower: Defense
   damageMuiltiplayerFromCore: 1
   isPreview: 0
---- !u!114 &1626154341336780479
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8565310325844083467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15f36b046bdb8654f82770c1a871f5fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseTower
-  currentTarget: {fileID: 0}
-  sightRadius: 0
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  timeTillNextTargetCheck: 0
-  timeDelayBeforeTargetCheck: 0
-  timeTillNextAttack: 0
-  fireRateSlowDown: 0
-  baseFireRate: 0
-  towerName: Tower
-  projectileOffset: 0
-  damage: 0

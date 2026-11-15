@@ -39,4 +39,7 @@ public class SpinnerTower : BaseTower
         if (!gameObject.scene.isLoaded) return;
         Destroy(towerAttack);
     }
+    protected override void ApplyUniqueUpgrades()
+    {
+    }
 }

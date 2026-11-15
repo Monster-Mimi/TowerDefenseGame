@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BaseTower : MonoBehaviour
+public abstract class BaseTower : MonoBehaviour, IUpgradeable
 {
     public Transform currentTarget;
     public float sightRadius;
@@ -11,6 +11,28 @@ public class BaseTower : MonoBehaviour
     public float fireRateSlowDown;
     public float baseFireRate;
     public string towerName;
+    public int towerLevel = 1;
+    public int l2cost = 200;
+    public int l3cost = 400;
+    public int l4cost = 800;
+    public int upgradeCost
+    {
+        get
+        {
+            Debug.Log("Current towerLevel is: " + towerLevel);
+            switch (towerLevel)
+            {
+                case 1:
+                    return l2cost;
+                case 2:
+                    return l3cost;
+                case 3:
+                    return l4cost;
+                default:
+                    return 999;
+            }
+        }
+    }
     public float fireRate
     {
         get
@@ -57,4 +79,14 @@ public class BaseTower : MonoBehaviour
         }
         return (int)(finalDamage);
     }
+    public void Upgrade()
+    {
+        Debug.Log(upgradeCost);
+        if (upgradeCost > CurrentGameData.instance.money) return;
+        CurrentGameData.instance.money -= upgradeCost;
+        towerLevel++;
+        Debug.Log("running2");
+        ApplyUniqueUpgrades();
+    }
+    protected abstract void ApplyUniqueUpgrades();
 }

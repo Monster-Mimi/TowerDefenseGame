@@ -36,4 +36,25 @@ public class TurretTower : BaseTower
         TowerDealDamage turretDamageScript = turretAttack.GetComponent<TowerDealDamage>();
         turretDamageScript.DamageToDeal = damageValue;
     }
+    protected override void ApplyUniqueUpgrades()
+    {
+        switch (towerLevel)
+        {
+            case 2:
+                damage = (int)(damage * 1.3);
+                sightRadius = (float)(sightRadius * 1.1);
+                break;
+            case 3:
+                damage = (int)(damage * 1.3f);
+                sightRadius = (float)(sightRadius * 1.1);
+                break;
+            case 4:
+                damage = (int)(damage * 1.3f);
+                sightRadius = (float)(sightRadius * 1.1);
+                baseFireRate = (float)(baseFireRate / 0.8);
+                break;
+            default:
+                return;
+        }
+    }
 }
