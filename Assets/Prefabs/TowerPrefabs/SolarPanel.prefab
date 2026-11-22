@@ -118,6 +118,10 @@ MonoBehaviour:
   fireRateSlowDown: 0
   baseFireRate: 0
   towerName: Solar Panel
+  towerLevel: 1
+  l2cost: 200
+  l3cost: 400
+  l4cost: 800
   projectileOffset: 0
   damage: 0
 --- !u!114 &7275921477409159113

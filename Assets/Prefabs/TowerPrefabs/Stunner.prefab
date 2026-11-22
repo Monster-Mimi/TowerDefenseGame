@@ -212,6 +212,10 @@ MonoBehaviour:
   fireRateSlowDown: 0.3
   baseFireRate: 1
   towerName: Stunner
+  towerLevel: 1
+  l2cost: 200
+  l3cost: 400
+  l4cost: 800
   projectileOffset: 2
   damage: 0
   projectile: {fileID: 1772386793733626377, guid: 50bdd6458292ab443b87787152f4e2da, type: 3}

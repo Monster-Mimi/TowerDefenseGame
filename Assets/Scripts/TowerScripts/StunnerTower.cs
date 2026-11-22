@@ -33,5 +33,19 @@ public class StunnerTower : BaseTower
     }
     protected override void ApplyUniqueUpgrades()
     {
+        switch (towerLevel)
+        {
+            case 2:
+                baseFireRate -= 0.2f;
+                break;
+            case 3:
+                baseFireRate -= 0.2f;
+                break;
+            case 4:
+                baseFireRate -= 0.3f;
+                break;
+            default:
+                break;
+        }
     }
 }

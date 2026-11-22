@@ -191,6 +191,10 @@ MonoBehaviour:
   fireRateSlowDown: 0.03
   baseFireRate: 0.2
   towerName: Minigunner
+  towerLevel: 1
+  l2cost: 200
+  l3cost: 400
+  l4cost: 800
   projectileOffset: 2
   damage: 20
   projectile: {fileID: 9044442888617226194, guid: 19c47c11996e7da49a20ed0055ed64af, type: 3}

@@ -43,5 +43,21 @@ public class RailgunTower : BaseTower
     }
     protected override void ApplyUniqueUpgrades()
     {
+        switch (towerLevel)
+        {
+            case 2:
+                damage = (int)(damage * 1.25);
+                sightRadius = (float)(sightRadius * 1.2);
+                break;
+            case 3:
+                baseFireRate = (float)(baseFireRate / 1.25);
+                sightRadius = (float)(sightRadius * 1.2);
+                break;
+            case 4:
+                damage = (int)(damage * 1.5);
+                break;
+            default:
+                break;
+        }
     }
 }

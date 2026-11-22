@@ -212,6 +212,10 @@ MonoBehaviour:
   fireRateSlowDown: 0.5
   baseFireRate: 3
   towerName: Morter
+  towerLevel: 1
+  l2cost: 200
+  l3cost: 400
+  l4cost: 800
   projectileOffset: 0
   damage: 50
   markPrefab: {fileID: 3245565862815279360, guid: c6cd0bfcb896019408bcc448de4ec59b, type: 3}

@@ -72,5 +72,6 @@ public void UpgradeTower()
         if (Upgrade == null) return;
         Debug.Log("running");
         Upgrade.Upgrade();
+        DisplayTowerData();
     }
 }

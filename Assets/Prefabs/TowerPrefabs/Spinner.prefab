@@ -139,6 +139,10 @@ MonoBehaviour:
   fireRateSlowDown: 0.2
   baseFireRate: 0.5
   towerName: Spinner
+  towerLevel: 1
+  l2cost: 200
+  l3cost: 400
+  l4cost: 800
   projectileOffset: 0
   damage: 25
   towerAttackPrefab: {fileID: 2968133507670268414, guid: 72db29cf5e48e924a8625c633ce48b1b, type: 3}

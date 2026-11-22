@@ -118,6 +118,10 @@ MonoBehaviour:
   fireRateSlowDown: 0.3
   baseFireRate: 3
   towerName: Railgun
+  towerLevel: 1
+  l2cost: 200
+  l3cost: 400
+  l4cost: 800
   projectileOffset: 11
   damage: 75
   projectile: {fileID: 329687508590266656, guid: 83b06540222359045a05538a6fbebb75, type: 3}

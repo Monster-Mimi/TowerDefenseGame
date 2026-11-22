@@ -38,23 +38,50 @@ public class TurretTower : BaseTower
     }
     protected override void ApplyUniqueUpgrades()
     {
-        switch (towerLevel)
+        string cleanName = gameObject.name.Replace("(Clone)", "").Trim();
+        switch (cleanName)
         {
-            case 2:
-                damage = (int)(damage * 1.3);
-                sightRadius = (float)(sightRadius * 1.1);
+            case "Turret":
+                switch (towerLevel)
+                {
+                    case 2:
+                        damage = (int)(damage * 1.3);
+                        sightRadius = (float)(sightRadius * 1.1);
+                        break;
+                    case 3:
+                        damage = (int)(damage * 1.3f);
+                        sightRadius = (float)(sightRadius * 1.1);
+                        break;
+                    case 4:
+                        damage = (int)(damage * 1.3f);
+                        sightRadius = (float)(sightRadius * 1.1);
+                        baseFireRate = (float)(baseFireRate / 1.2);
+                        break;
+                    default:
+                        return;
+                }
                 break;
-            case 3:
-                damage = (int)(damage * 1.3f);
-                sightRadius = (float)(sightRadius * 1.1);
-                break;
-            case 4:
-                damage = (int)(damage * 1.3f);
-                sightRadius = (float)(sightRadius * 1.1);
-                baseFireRate = (float)(baseFireRate / 0.8);
+            case "Minigunner":
+                switch (towerLevel)
+                {
+                    case 2:
+                        damage = (int)(damage * 1.15);
+                        sightRadius = (int)(sightRadius * 1.2);
+                        break;
+                    case 3:
+                        baseFireRate = (float)(baseFireRate / 1.15);
+                        damage = (int)(damage * 1.1);
+                        break;
+                    case 4:
+                        damage = (int)(damage * 1.5);
+                        sightRadius = (int)(sightRadius * 1.15);
+                        break;
+                    default:
+                        break;
+                }
                 break;
             default:
-                return;
+                break;
         }
     }
 }

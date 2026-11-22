@@ -69,5 +69,19 @@ public class MorterTower : BaseTower
     }
     protected override void ApplyUniqueUpgrades()
     {
+        switch (towerLevel)
+        {
+            case 2:
+                damage = (int)(damage * 1.25);
+                break;
+            case 3:
+                sightRadius = (float)(sightRadius * 1.33);
+                baseFireRate = (float)(baseFireRate / 1.2);
+                break;
+            case 4:
+                damage = (int)(damage * 1.33);
+                deadzoneDistance = (float)(deadzoneDistance / 1.5);
+                break;
+        }
     }
 }

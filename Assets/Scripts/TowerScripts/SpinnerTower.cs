@@ -41,5 +41,21 @@ public class SpinnerTower : BaseTower
     }
     protected override void ApplyUniqueUpgrades()
     {
+        switch (towerLevel)
+        {
+            case 2:
+                damage = (int)(damage * 1.25);
+                break;
+            case 3:
+                baseFireRate = (float)(baseFireRate / 1.2);
+                damage = (int)(damage * 1.25);
+                break;
+            case 4:
+                damage = (int)(damage * 1.33);
+                baseFireRate = (float)(baseFireRate / 1.2);
+                break;
+            default:
+                break;
+        }
     }
 }

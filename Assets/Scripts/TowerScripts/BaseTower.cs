@@ -29,7 +29,7 @@ public abstract class BaseTower : MonoBehaviour, IUpgradeable
                 case 3:
                     return l4cost;
                 default:
-                    return 999;
+                    return 0;
             }
         }
     }
