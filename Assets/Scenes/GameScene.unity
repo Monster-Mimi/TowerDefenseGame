@@ -1147,6 +1147,11 @@ MonoBehaviour:
     - enemy: {fileID: 8433581217939976621, guid: 42ddd5b43de387c438c854177c2e829e, type: 3}
       enemyCount: 2
       spawnInBack: 1
+  - waveNumber: 29
+    enemiesToSpawn:
+    - enemy: {fileID: 5883702432745732845, guid: 7c526905096614b4795bd8d496588b52, type: 3}
+      enemyCount: 1
+      spawnInBack: 0
   startWaveButton: {fileID: 99282882}
 --- !u!4 &119773500
 Transform:

@@ -18,7 +18,7 @@ public class BasicMeleeEnemy : MonoBehaviour
     protected float timeTillNextCheck = 0;
     protected GameObject hitBox;
     public float delayBeforeNextAttack = 0.8f;
-    [SerializeField] private Light2D enemyLight;
+    [SerializeField] protected Light2D enemyLight;
     public float attackWindupTime = 0.5f;
     void Start()
     {
