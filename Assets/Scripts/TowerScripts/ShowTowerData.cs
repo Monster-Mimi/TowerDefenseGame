@@ -31,6 +31,11 @@ public class ShowTowerData : MonoBehaviour
             selectedTower = collider.gameObject;
             DisplayEnemyData();
         }
+        else if (collider != null && collider.CompareTag("Player"))
+        {
+            selectedTower = collider.gameObject;
+            DisplayPlayerData();
+        }
     }
     private void DisplayTowerData()
     {
@@ -66,12 +71,57 @@ private void DisplayEnemyData()
         towerName.gameObject.SetActive(true);
         backDrop.gameObject.SetActive(true);
     }
-public void UpgradeTower()
+private void DisplayPlayerData()
     {
-        IUpgradeable Upgrade = selectedTower.GetComponent<IUpgradeable>();
-        if (Upgrade == null) return;
-        Debug.Log("running");
-        Upgrade.Upgrade();
-        DisplayTowerData();
+        int damage = 0;
+        float fireRate = 0;
+        switch (PreGameStartData.instance.currentWeapon)
+        {
+            case "Sword":
+                SwordAttack swordAttackScript = selectedTower.GetComponent<SwordAttack>();
+                damage = swordAttackScript.damage;
+                fireRate = swordAttackScript.attackSpeed;
+                break;
+            case "Gun":
+                BulletAttack bulletAttackScript = selectedTower.GetComponent<BulletAttack>();
+                damage = bulletAttackScript.damage;
+                fireRate = bulletAttackScript.attackSpeed;
+                break;
+            case "Bombs":
+                BombAttack bombAttackScript = selectedTower.GetComponent<BombAttack>();
+                damage = bombAttackScript.damage * 3;
+                fireRate = bombAttackScript.attackSpeed;
+                break;
+        }
+        towerDamage.text = "Damage: " + damage * CurrentGameData.instance.playerDamageMultiplier;
+        towerFireRate.text = "Fire Rate: " + fireRate;
+        towerSightRadius.text = "Sight Radius: None";
+        towerHP.text = "Health: " + CurrentGameData.instance.playerHealth;
+        towerName.text = "Player";
+        towerDamage.gameObject.SetActive(true);
+        towerFireRate.gameObject.SetActive(true);
+        towerSightRadius.gameObject.SetActive(true);
+        towerHP.gameObject.SetActive(true);
+        closeUIButton.gameObject.SetActive(true);
+        towerName.gameObject.SetActive(true);
+        backDrop.gameObject.SetActive(true);
+        upgradeButton.gameObject.SetActive(true);
+    }
+    public void UpgradeTower()
+    {
+        if (selectedTower.CompareTag("Tower"))
+        {
+            IUpgradeable Upgrade = selectedTower.GetComponent<IUpgradeable>();
+            if (Upgrade == null) return;
+            Debug.Log("running");
+            Upgrade.Upgrade();
+            DisplayTowerData();
+        }
+        else if (selectedTower.CompareTag("Player"))
+        {
+            PlayerAttack playerAttackScript = selectedTower.GetComponent<PlayerAttack>();
+            playerAttackScript.UpgradeAttack();
+            DisplayPlayerData();
+        }
     }
 }

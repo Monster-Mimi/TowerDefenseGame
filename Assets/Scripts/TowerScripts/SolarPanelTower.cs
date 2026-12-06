@@ -6,7 +6,7 @@ public class SolarPanelTower : BaseTower
 {
     private int energyGain = 4;
     private bool isEnergyZapped;
-    void Start()
+    new void Start()
     {
         CurrentGameData.instance.energy += energyGain;
     }

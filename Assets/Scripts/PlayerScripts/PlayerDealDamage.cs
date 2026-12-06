@@ -38,7 +38,7 @@ public class PlayerDealDamage : MonoBehaviour
             return;
         }
         int hpBeforeAttack = enemyValues.finalHitPoints;
-        enemyValues.finalHitPoints -= DamageToDeal * CurrentGameData.instance.playerDamageMultiplier;
+        enemyValues.finalHitPoints -= (int)(DamageToDeal * CurrentGameData.instance.playerDamageMultiplier);
         if (enemyValues.finalHitPoints >= 0)
         {
             CurrentGameData.instance.money += (int)(DamageToDeal/2);

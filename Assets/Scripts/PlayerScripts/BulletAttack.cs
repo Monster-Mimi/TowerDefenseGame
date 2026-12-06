@@ -6,12 +6,22 @@ using UnityEngine.InputSystem;
 public class BulletAttack : MonoBehaviour
 {
     private float timeToAttack = 0;
-    private float attackSpeed = 0.5f;
+    public float attackSpeed = 0.5f;
     private float attackOffset = 1.5f;
     private int bulletSpeed = 7;
     [SerializeField] private GameObject bulletAttackPrefab;
-    private int damage = 50;
-    private float damageMuiltiplayer = 1;
+    public int damage = 50;
+    public void Start()
+    {
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
+        {
+            damage *= 2;
+        }
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
+        {
+            damage = (int)(damage / 2);
+        }
+    }
     public void PreformGunAttack()
     {
         Vector2 mousePos = Mouse.current.position.ReadValue();
@@ -34,15 +44,7 @@ public class BulletAttack : MonoBehaviour
     protected IEnumerator SpawnAttack(GameObject attackPrefab, Vector3 spawnPos, Quaternion spawnAngle, Vector2 direction)
     {
         int damageValue = damage;
-        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
-        {
-            damageValue = damageValue * 2;
-        }
-        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
-        {
-            damageValue = damageValue / 2;
-        }
-        damageValue = (int)(damageValue * damageMuiltiplayer);
+        damageValue = (int)(damageValue * CurrentGameData.instance.playerDamageMultiplier);
         GameObject hitBox = Instantiate(attackPrefab, spawnPos, spawnAngle);
         PlayerDealDamage damageScript = hitBox.GetComponent<PlayerDealDamage>();
         damageScript.DamageToDeal = damageValue;

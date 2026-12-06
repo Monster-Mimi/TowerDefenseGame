@@ -8,7 +8,17 @@ public class BombPrefab : MonoBehaviour
     [SerializeField] private GameObject exploadEffect;
     private Rigidbody2D bombRb;
     private int damage = 40;
-    private float damageMuiltiplayer = 1;
+    public void Start()
+    {
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
+        {
+            damage *= 2;
+        }
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
+        {
+            damage = (int)(damage / 2);
+        }
+    }
     void Awake()
     {
         bombRb = GetComponent<Rigidbody2D>();
@@ -18,15 +28,7 @@ public class BombPrefab : MonoBehaviour
     {
         bombRb.simulated = false;
         int damageValue = damage;
-        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
-        {
-            damageValue = damageValue * 2;
-        }
-        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
-        {
-            damageValue = damageValue / 2;
-        }
-        damageValue = (int)(damageValue * damageMuiltiplayer);
+        damageValue = (int)(damageValue * CurrentGameData.instance.playerDamageMultiplier);
         GameObject effect = Instantiate(exploadEffect,transform.position,exploadEffect.transform.rotation);
         PlayerDealDamage damageScript = exploadEffect.GetComponent<PlayerDealDamage>();
         damageScript.DamageToDeal = damageValue;
@@ -47,7 +49,7 @@ public class BombPrefab : MonoBehaviour
         {
             damageValue = damageValue / 2;
         }
-        damageValue = (int)(damageValue * damageMuiltiplayer);
+        damageValue = (int)(damageValue * CurrentGameData.instance.playerDamageMultiplier);
         GameObject effect = Instantiate(exploadEffect, transform.position, exploadEffect.transform.rotation);
         PlayerDealDamage damageScript = effect.GetComponent<PlayerDealDamage>();
         damageScript.DamageToDeal = damageValue;

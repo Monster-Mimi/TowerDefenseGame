@@ -19,7 +19,6 @@ public abstract class BaseTower : MonoBehaviour, IUpgradeable
     {
         get
         {
-            Debug.Log("Current towerLevel is: " + towerLevel);
             switch (towerLevel)
             {
                 case 1:
@@ -47,6 +46,17 @@ public abstract class BaseTower : MonoBehaviour, IUpgradeable
     }
     public float projectileOffset;
     public int damage;
+    public void Start()
+    {
+        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
+        {
+            damage /= 2;
+        }
+        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
+        {
+            damage = (int)(1.5f * damage);
+        }
+    }
     public virtual void FindTarget()
     {
         float shorestDistance = Mathf.Infinity;
@@ -64,14 +74,6 @@ public abstract class BaseTower : MonoBehaviour, IUpgradeable
     public int CalculateDamage(int damage)
     {
         float finalDamage = damage;
-        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
-        {
-            finalDamage /= 2;
-        }
-        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
-        {
-            finalDamage *= 1.5f;
-        }
         TowerValues towerValuesScript = GetComponent<TowerValues>();
         if (towerValuesScript != null)
         {
@@ -85,7 +87,6 @@ public abstract class BaseTower : MonoBehaviour, IUpgradeable
         if (upgradeCost > CurrentGameData.instance.money) return;
         CurrentGameData.instance.money -= upgradeCost;
         towerLevel++;
-        Debug.Log("running2");
         ApplyUniqueUpgrades();
     }
     protected abstract void ApplyUniqueUpgrades();

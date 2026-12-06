@@ -89,8 +89,8 @@ public class CurrentGameData : MonoBehaviour
             }
         }
     }
-    private int m_playerDamageMultiplier = 1;
-    public int playerDamageMultiplier
+    private float m_playerDamageMultiplier = 1;
+    public float playerDamageMultiplier
     {
         get { return m_playerDamageMultiplier; }
         set
