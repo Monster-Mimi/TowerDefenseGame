@@ -59,6 +59,7 @@ public abstract class BaseTower : MonoBehaviour, IUpgradeable
     }
     public virtual void FindTarget()
     {
+        currentTarget = null;
         float shorestDistance = Mathf.Infinity;
         Collider2D[] objectsInView = Physics2D.OverlapCircleAll(transform.position, sightRadius, targetLayer);
         foreach (Collider2D obj in objectsInView)
@@ -83,7 +84,6 @@ public abstract class BaseTower : MonoBehaviour, IUpgradeable
     }
     public void Upgrade()
     {
-        Debug.Log(upgradeCost);
         if (upgradeCost > CurrentGameData.instance.money) return;
         CurrentGameData.instance.money -= upgradeCost;
         towerLevel++;

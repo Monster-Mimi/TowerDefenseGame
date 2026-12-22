@@ -72,6 +72,8 @@ public class EngineerEnemy : BasicMeleeEnemy
         Instantiate(enemyToSpawn,spawnPos,Quaternion.identity);
         yield return new WaitForSeconds(spawnCooldown);
         isCurrentlySpawning = false;
+        GameObject player = GameObject.FindWithTag("player");
+        SpawnManager.Instance.enemyCount++;
     }
     private IEnumerator Wait()
     {

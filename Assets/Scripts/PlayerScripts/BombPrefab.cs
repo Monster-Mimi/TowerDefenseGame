@@ -30,7 +30,7 @@ public class BombPrefab : MonoBehaviour
         int damageValue = damage;
         damageValue = (int)(damageValue * CurrentGameData.instance.playerDamageMultiplier);
         GameObject effect = Instantiate(exploadEffect,transform.position,exploadEffect.transform.rotation);
-        PlayerDealDamage damageScript = exploadEffect.GetComponent<PlayerDealDamage>();
+        PlayerDealDamage damageScript = effect.GetComponent<PlayerDealDamage>();
         damageScript.DamageToDeal = damageValue;
         yield return new WaitForSeconds(0.3f);
         Destroy(effect);

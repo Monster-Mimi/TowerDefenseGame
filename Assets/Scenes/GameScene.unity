@@ -766,7 +766,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
   enemyCount: 0
-  waveProgression: 0
+  waveProgression: 1
   waves:
   - waveNumber: 1
     enemiesToSpawn:

@@ -30,8 +30,6 @@ public class GameUI : MonoBehaviour
             TowerValues towerValuesScript = tower.GetComponent<TowerValues>();
             TowerData[i].text = "$" + towerValuesScript.placementCost + ",E" + towerValuesScript.energyUse; 
         }
-        player = GameObject.FindGameObjectsWithTag("Player");
-        spawnTowerScript = player[0].gameObject.GetComponent<PlayerSpawnTower>();
     }
     void OnEnable()
     {
@@ -73,6 +71,8 @@ public class GameUI : MonoBehaviour
     }
     public void TowerButton(int value)
     {
+        player = GameObject.FindGameObjectsWithTag("Player");
+        spawnTowerScript = player[0].gameObject.GetComponent<PlayerSpawnTower>();
         spawnTowerScript.CreateTowerPreview(value);
     }
 }

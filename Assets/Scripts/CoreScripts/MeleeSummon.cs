@@ -69,7 +69,7 @@ public class MeleeSummon : MonoBehaviour
         }
         yield return new WaitForSeconds(attackCooldown / 2);
         currentSummonAttack = Instantiate(attack, spawnPos, spawnAngle);
-        TowerDealDamage towerDealDamageScript = summonAttack.gameObject.GetComponent<TowerDealDamage>();
+        TowerDealDamage towerDealDamageScript = currentSummonAttack.gameObject.GetComponent<TowerDealDamage>();
         if(towerDealDamageScript != null)
         {
             towerDealDamageScript.DamageToDeal = damageValue;

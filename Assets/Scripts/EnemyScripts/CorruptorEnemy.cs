@@ -62,7 +62,6 @@ public class CorruptorEnemy : MonoBehaviour
                     Quaternion spawnAngle = Quaternion.Euler(0, 0, angle);
                     Vector3 spawnPos = transform.position + (Vector3)(direction * enemyAttackOffset);
                     StartCoroutine(FireBeam(spawnPos, spawnAngle));
-                    StartCoroutine(FlashBeamHitBox());
                 }
             }
         }
