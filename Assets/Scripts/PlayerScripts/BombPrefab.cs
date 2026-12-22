@@ -44,6 +44,11 @@ public class BombPrefab : MonoBehaviour
     }
     private IEnumerator BlowUpBombWithTimer()
     {
+        if (hasExploded)
+        {
+            yield break;
+        }
+        hasExploded = true;
         yield return new WaitForSeconds(2f);
         bombRb.simulated = false;
         int damageValue = damage;
