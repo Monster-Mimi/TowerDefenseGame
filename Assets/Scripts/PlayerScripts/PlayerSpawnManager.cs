@@ -8,9 +8,12 @@ public class PlayerSpawnManager : MonoBehaviour
     private int countdownTime = 10;
     [SerializeField] private GameObject player;
     [SerializeField] private Vector2 spawnPos;
+    private bool isDead = false;
 
     public IEnumerator RespawnPlayer()
     {
+        if (isDead) { yield break; }
+        isDead = true;
         countdownTillRespawn.gameObject.SetActive(true);
         while (countdownTime > 0)
         {
@@ -24,5 +27,6 @@ public class PlayerSpawnManager : MonoBehaviour
         GameObject camera = GameObject.FindGameObjectWithTag("MainCamera");
         CameraFollowPlayer followScript = camera.GetComponent<CameraFollowPlayer>();
         followScript.playerTramsform = playerObj.transform;
+        isDead = false;
     }
 }

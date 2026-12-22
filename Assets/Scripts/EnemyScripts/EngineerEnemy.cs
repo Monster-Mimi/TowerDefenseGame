@@ -70,8 +70,8 @@ public class EngineerEnemy : BasicMeleeEnemy
     private IEnumerator SpawnEnemy(GameObject enemyToSpawn, Vector2 spawnPos)
     {
         Instantiate(enemyToSpawn,spawnPos,Quaternion.identity);
-        yield return new WaitForSeconds(spawnCooldown);
         SpawnManager.Instance.enemyCount++;
+        yield return new WaitForSeconds(spawnCooldown);
         isCurrentlySpawning = false;
     }
     private IEnumerator Wait()

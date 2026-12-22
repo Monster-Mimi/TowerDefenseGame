@@ -88,7 +88,14 @@ public class BasicMeleeEnemy : MonoBehaviour
             if (player.Length > 0)
             {
                 currentTarget = player[0].transform;
+                return;
             }
+            GameObject[] core = GameObject.FindGameObjectsWithTag("Core");
+            if(core.Length > 0)
+            {
+                currentTarget = core[0].transform;
+            }
+
         }
     }
     void OnDestroy()

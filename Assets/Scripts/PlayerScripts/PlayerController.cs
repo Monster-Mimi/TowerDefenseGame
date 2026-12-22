@@ -10,6 +10,13 @@ public class PlayerController : PlayerAttack
     {
         playerRb = GetComponent<Rigidbody2D>();
         CurrentGameData.instance.maxPlayerHealth = 5;
+
+        Collider2D mine = GetComponent<Collider2D>();
+        foreach (TowerValues t in FindObjectsByType<TowerValues>(FindObjectsSortMode.None))
+        {
+            if (t.CompareTag("Tower") || t.CompareTag("Summon"))
+                Physics2D.IgnoreCollision(mine, t.GetComponent<Collider2D>());
+        }
     }
     public void OnMove(InputAction.CallbackContext context)
     {

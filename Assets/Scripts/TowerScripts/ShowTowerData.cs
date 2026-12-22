@@ -15,7 +15,13 @@ public class ShowTowerData : MonoBehaviour
     public Image backDrop;
     public Button upgradeButton;
 
-
+    void Update()
+    {
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            FindTower();
+        }
+    }
     public void FindTower()
     {
         Vector2 mousePos2d = Mouse.current.position.ReadValue();
