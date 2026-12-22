@@ -140,4 +140,5 @@ public class CurrentGameData : MonoBehaviour
         }
         DontDestroyOnLoad(gameObject);
     }
+    public int playerLevel = 1;
 }

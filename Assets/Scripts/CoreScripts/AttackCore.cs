@@ -43,6 +43,7 @@ public class AttackCore : MonoBehaviour
     }
     public void FindTarget()
     {
+        currentTarget = null;
         float shorestDistance = Mathf.Infinity;
         Collider2D[] objectsInView = Physics2D.OverlapCircleAll(transform.position, sightRadius, targetLayer);
         foreach (Collider2D obj in objectsInView)

@@ -72,6 +72,7 @@ public class GameUI : MonoBehaviour
     public void TowerButton(int value)
     {
         player = GameObject.FindGameObjectsWithTag("Player");
+        if (player.Length == 0) return;
         spawnTowerScript = player[0].gameObject.GetComponent<PlayerSpawnTower>();
         spawnTowerScript.CreateTowerPreview(value);
     }

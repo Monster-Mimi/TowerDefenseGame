@@ -8,6 +8,7 @@ public class BombPrefab : MonoBehaviour
     [SerializeField] private GameObject exploadEffect;
     private Rigidbody2D bombRb;
     private int damage = 40;
+    private bool hasExploded = false;
     public void Start()
     {
         if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
@@ -26,6 +27,11 @@ public class BombPrefab : MonoBehaviour
     }
     private IEnumerator BlowUpBomb()
     {
+        if (hasExploded)
+        {
+            yield break;
+        }
+        hasExploded = true;
         bombRb.simulated = false;
         int damageValue = damage;
         damageValue = (int)(damageValue * CurrentGameData.instance.playerDamageMultiplier);
@@ -41,14 +47,6 @@ public class BombPrefab : MonoBehaviour
         yield return new WaitForSeconds(2f);
         bombRb.simulated = false;
         int damageValue = damage;
-        if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.PlayerMode)
-        {
-            damageValue = damageValue * 2;
-        }
-        else if (PreGameStartData.instance.styleMode == PreGameStartData.StyleMode.TowerMode)
-        {
-            damageValue = damageValue / 2;
-        }
         damageValue = (int)(damageValue * CurrentGameData.instance.playerDamageMultiplier);
         GameObject effect = Instantiate(exploadEffect, transform.position, exploadEffect.transform.rotation);
         PlayerDealDamage damageScript = effect.GetComponent<PlayerDealDamage>();

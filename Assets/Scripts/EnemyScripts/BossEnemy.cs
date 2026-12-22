@@ -50,8 +50,8 @@ public class BossEnemy : BasicMeleeEnemy
     {
         int randomNumber = Random.Range(0, enemysToSummon.Length);
         Instantiate(enemysToSummon[randomNumber], spawnPos, Quaternion.identity);
+        SpawnManager.Instance.enemyCount++;
         yield return new WaitForSeconds(summonCooldown);
         canSummon = true;
-        SpawnManager.Instance.enemyCount++;
     }
 }
