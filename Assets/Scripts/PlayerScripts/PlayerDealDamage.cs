@@ -41,11 +41,11 @@ public class PlayerDealDamage : MonoBehaviour
         enemyValues.finalHitPoints -= DamageToDeal;
         if (enemyValues.finalHitPoints >= 0)
         {
-            CurrentGameData.instance.money += (int)(DamageToDeal/2);
+            CurrentGameData.instance.money += (int)(DamageToDeal/2 * CurrentGameData.instance.moneyDampValue);
         }
         else
         {
-            CurrentGameData.instance.money += (int)(hpBeforeAttack/2);
+            CurrentGameData.instance.money += (int)(hpBeforeAttack/2 * CurrentGameData.instance.moneyDampValue);
         }
         if (enemyValues.finalHitPoints <= 0)
         {

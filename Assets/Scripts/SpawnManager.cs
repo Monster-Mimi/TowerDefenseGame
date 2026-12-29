@@ -50,7 +50,8 @@ public class SpawnManager : MonoBehaviour
         if (waveProgression == 3 && enemyCount == 0)
         {
             waveProgression = 1;
-            CurrentGameData.instance.isWaveActive = false;
+            CurrentGameData.instance.enemyHpMultiplier += (float)(0.1);
+            CurrentGameData.instance.moneyDampValue = 1 / CurrentGameData.instance.enemyHpMultiplier;
             CurrentGameData.instance.currentWave++;
             startWaveButton.gameObject.SetActive(true);
         }

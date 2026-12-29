@@ -11,7 +11,7 @@ public class EnemyValues : MonoBehaviour
     public string enemyName;
     void Start()
     {
-        finalHitPoints = hitPoints * CurrentGameData.instance.enemyHpMultiplier;
+        finalHitPoints = (int)(hitPoints * CurrentGameData.instance.enemyHpMultiplier);
     }
     void OnDestroy()
     {

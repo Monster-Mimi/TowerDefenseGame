@@ -77,8 +77,8 @@ public class CurrentGameData : MonoBehaviour
             }
         }
     }
-    private int m_enemyHpMultiplier = 1;
-    public int enemyHpMultiplier
+    private float m_enemyHpMultiplier = 1;
+    public float enemyHpMultiplier
     {
         get { return m_enemyHpMultiplier; }
         set
@@ -141,4 +141,5 @@ public class CurrentGameData : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
     public int playerLevel = 1;
+    public float moneyDampValue = 1;
 }
